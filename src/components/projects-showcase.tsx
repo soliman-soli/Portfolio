@@ -132,7 +132,7 @@ function SpotlightCard({
           href={`/projects/${project.slug}`}
           onPointerMove={onPointerMove}
           className={cn(
-            "surface-card group relative flex h-full flex-col overflow-hidden",
+            "surface-card group relative flex h-full flex-col overflow-hidden bg-surface/85 backdrop-blur-md",
             "transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
             "hover:-translate-y-1 hover:border-accent/40 focus-visible:-translate-y-1 focus-visible:border-accent/60"
           )}

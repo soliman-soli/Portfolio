@@ -5,6 +5,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { HeroPrismBg } from "@/components/hero-prism-bg";
 import { ProjectsShowcase } from "@/components/projects-showcase";
+import { ProjectsSideRaysBg } from "@/components/projects-side-rays-bg";
 import { SkillsLogoLoop } from "@/components/skills-logo-loop";
 import { TelemetryBand } from "@/components/telemetry-band";
 import { WarpText } from "@/components/warp-text";
@@ -121,36 +122,42 @@ export default function HomePage() {
       {/* Unified 3-Column Proof & Principles Band on flat dark surface */}
       <TelemetryBand />
 
+      {/* Projects — Full-bleed SideRays backdrop behind the project cards */}
+      <div className="relative isolate overflow-hidden">
+        <ProjectsSideRaysBg />
+
+        <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
+          <section
+            id="projects"
+            className="py-20 md:py-28"
+            aria-labelledby="projects-title"
+          >
+            <AnimatedContent
+              distance={40}
+              duration={0.8}
+              ease="power3.out"
+              stagger={0.08}
+              threshold={0.1}
+              className="mb-12 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"
+            >
+              <h2
+                id="projects-title"
+                className="text-2xl font-semibold tracking-[-0.028em] sm:text-3xl lg:text-[2.15rem]"
+              >
+                Live systems &amp; case studies
+              </h2>
+              <p className="max-w-[42ch] text-sm text-muted">
+                Every project below connects to a real n8n workflow.
+              </p>
+            </AnimatedContent>
+
+            <ProjectsShowcase projects={projects} />
+          </section>
+        </div>
+      </div>
+
       {/* Main Content Container */}
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
-        {/* Projects — AnimatedContent staggered showcase */}
-        <section
-          id="projects"
-          className="py-20 md:py-28"
-          aria-labelledby="projects-title"
-        >
-          <AnimatedContent
-            distance={40}
-            duration={0.8}
-            ease="power3.out"
-            stagger={0.08}
-            threshold={0.1}
-            className="mb-12 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"
-          >
-            <h2
-              id="projects-title"
-              className="text-2xl font-semibold tracking-[-0.028em] sm:text-3xl lg:text-[2.15rem]"
-            >
-              Live systems &amp; case studies
-            </h2>
-            <p className="max-w-[42ch] text-sm text-muted">
-              Every project below connects to a real n8n workflow.
-            </p>
-          </AnimatedContent>
-
-          <ProjectsShowcase projects={projects} />
-        </section>
-
         {/* About & Capabilities Matrix */}
         <section
           id="about"
