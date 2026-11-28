@@ -6,6 +6,7 @@ import { CopyEmailButton } from "@/components/copy-email-button";
 import { HeroPipeline } from "@/components/hero-pipeline";
 import { HeroPrismBg } from "@/components/hero-prism-bg";
 import { ProjectsShowcase } from "@/components/projects-showcase";
+import { SkillsLogoLoop } from "@/components/skills-logo-loop";
 import { WarpText } from "@/components/warp-text";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -324,13 +325,14 @@ export default function HomePage() {
                 {about.intro}
               </p>
             </AnimatedContent>
+            <SkillsLogoLoop />
             <AnimatedContent
               distance={44}
               duration={0.75}
               ease="power3.out"
               stagger={0.07}
               threshold={0.1}
-              className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2"
+              className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2"
             >
               {about.skills.map((s) => (
                 <div key={s.group} className="border-t border-border pt-4">
