@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, type PointerEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { AnimatedContent } from "@/components/animated-content";
 import { ProjectThumb } from "@/components/project-thumb";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/site.config";
@@ -124,7 +125,7 @@ function SpotlightCard({
   );
 
   return (
-    <m.li style={offsetY ? { y: offsetY } : undefined} className="h-full">
+    <m.div style={offsetY ? { y: offsetY } : undefined} className="h-full">
       {live ? (
         <Link
           ref={cardRef}
@@ -143,16 +144,16 @@ function SpotlightCard({
           {inner}
         </article>
       )}
-    </m.li>
+    </m.div>
   );
 }
 
 /**
- * Projects grid with one subtle scroll-driven parallax shift on the right column
- * (automatically disabled under prefers-reduced-motion).
+ * Projects grid with AnimatedContent staggered entrance and one subtle scroll-driven
+ * parallax shift on the right column (disabled under prefers-reduced-motion).
  */
 export function ProjectsShowcase({ projects }: { projects: readonly Project[] }) {
-  const sectionRef = useRef<HTMLUListElement | null>(null);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -161,20 +162,25 @@ export function ProjectsShowcase({ projects }: { projects: readonly Project[] })
   const rightColumnShift = useTransform(scrollYProgress, [0, 1], [14, -14]);
 
   return (
-    <ul
-      ref={sectionRef}
+    <AnimatedContent
+      distance={64}
+      duration={0.8}
+      ease="power3.out"
+      stagger={0.09}
+      threshold={0.08}
       className={cn(
         "grid gap-6 md:gap-7",
         projects.length > 1 ? "grid-cols-1 md:grid-cols-2" : "max-w-2xl"
       )}
     >
       {projects.map((p, idx) => (
-        <SpotlightCard
-          key={p.slug}
-          project={p}
-          offsetY={!reduced && idx % 2 === 1 ? rightColumnShift : undefined}
-        />
+        <div key={p.slug} ref={idx === 0 ? sectionRef : undefined} className="h-full list-none">
+          <SpotlightCard
+            project={p}
+            offsetY={!reduced && idx % 2 === 1 ? rightColumnShift : undefined}
+          />
+        </div>
       ))}
-    </ul>
+    </AnimatedContent>
   );
 }

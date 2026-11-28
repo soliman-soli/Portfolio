@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FileText, Mail } from "lucide-react";
+import { AnimatedContent } from "@/components/animated-content";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { HeroPipeline } from "@/components/hero-pipeline";
 import { HeroPrismBg } from "@/components/hero-prism-bg";
-import { HeroReveal } from "@/components/hero-reveal";
-import { FadeInPlace, MaskedHeading } from "@/components/motion-primitives";
 import { ProjectsShowcase } from "@/components/projects-showcase";
 import { WarpText } from "@/components/warp-text";
 import { buttonVariants } from "@/components/ui/button";
@@ -44,7 +43,7 @@ export default function HomePage() {
         <HeroPrismBg />
 
         <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
-          {/* Hero — Orchestrated load sequence (headline -> sub -> CTAs -> prism & instrument) */}
+          {/* Hero — Orchestrated mount sequence with WarpText + AnimatedContent */}
           <section
             className="grid grid-cols-1 items-center gap-y-10 pb-16 pt-16 sm:pt-24 lg:grid-cols-12 lg:gap-12 lg:pb-24 lg:pt-28"
             aria-labelledby="hero-title"
@@ -54,7 +53,9 @@ export default function HomePage() {
                 {hero.headline}
               </h1>
               <WarpText
-                text={"I design and ship\nAI workflows and systems\nthat run real operations."}
+                text={
+                  "I design and ship\nAI workflows and systems\nthat run real operations."
+                }
                 align="left"
                 warpStrength={0.07}
                 warpScale={1.7}
@@ -73,16 +74,21 @@ export default function HomePage() {
                 fontWeight={700}
                 letterSpacing="-0.04em"
                 lineHeight={1.06}
-                className="h-[190px] sm:h-[220px] lg:h-[245px] text-text"
+                className="h-[190px] text-text sm:h-[220px] lg:h-[245px]"
               />
 
-              <HeroReveal delay={0.14} y={8}>
+              <AnimatedContent
+                trigger="mount"
+                distance={36}
+                duration={0.8}
+                ease="power3.out"
+                delay={0.18}
+                stagger={0.09}
+              >
                 <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-muted sm:text-[17px]">
                   {hero.sub}
                 </p>
-              </HeroReveal>
 
-              <HeroReveal delay={0.24} y={6}>
                 <div className="mt-9 flex flex-wrap items-center gap-3">
                   <Link
                     href="#projects"
@@ -115,143 +121,168 @@ export default function HomePage() {
                     </a>
                   ) : null}
                 </div>
-              </HeroReveal>
+              </AnimatedContent>
             </div>
 
-            <HeroReveal delay={0.34} y={10} className="lg:col-span-5">
+            <AnimatedContent
+              trigger="mount"
+              distance={48}
+              duration={0.85}
+              ease="power3.out"
+              delay={0.3}
+              className="lg:col-span-5"
+            >
               <HeroPipeline />
-            </HeroReveal>
+            </AnimatedContent>
           </section>
 
           {/* 3-Column Telemetry Band */}
-          <FadeInPlace>
-            <section
-              aria-label="Engineering metrics"
-              className="border-t border-border/70 py-12 sm:py-16"
+          <section
+            aria-label="Engineering metrics"
+            className="border-t border-border/70 py-12 sm:py-16"
+          >
+            <AnimatedContent
+              distance={52}
+              duration={0.8}
+              ease="power3.out"
+              stagger={0.08}
+              threshold={0.1}
+              className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8"
             >
-              <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-                {/* Metric 1: Live systems + sparkline */}
-                <div>
-                  <p className="font-mono text-xs text-muted">Live systems</p>
-                  <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-text tabular-nums">
-                    4
-                  </p>
-                  <p className="mt-1.5 max-w-[32ch] text-xs leading-relaxed text-muted">
-                    n8n + Gemini workflows running end to end
-                  </p>
-                  <div className="mt-4">
-                    <svg
-                      viewBox="0 0 240 44"
-                      className="h-10 w-full max-w-[240px]"
-                      role="presentation"
-                      aria-hidden="true"
-                    >
-                      <defs>
-                        <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.24" />
-                          <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <path
-                        d="M0 36 L38 33 L74 28 L112 24 L152 17 L194 12 L240 6 L240 44 L0 44 Z"
-                        fill="url(#spark-fill)"
-                      />
-                      <polyline
-                        points="0,36 38,33 74,28 112,24 152,17 194,12 240,6"
-                        fill="none"
-                        stroke="var(--color-accent)"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
-
-                {/* Metric 2: Repo analysis throughput + segmented meter */}
-                <div>
-                  <p className="font-mono text-xs text-muted">RAG throughput</p>
-                  <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-text tabular-nums">
-                    30+
-                  </p>
-                  <p className="mt-1.5 max-w-[32ch] text-xs leading-relaxed text-muted">
-                    GitHub repos analyzed into recruiter reports in &lt; 2 min
-                  </p>
-                  <div
-                    className="mt-5 flex items-center gap-1.5"
+              {/* Metric 1: Live systems + sparkline */}
+              <div>
+                <p className="font-mono text-xs text-muted">Live systems</p>
+                <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-text tabular-nums">
+                  4
+                </p>
+                <p className="mt-1.5 max-w-[32ch] text-xs leading-relaxed text-muted">
+                  n8n + Gemini workflows running end to end
+                </p>
+                <div className="mt-4">
+                  <svg
+                    viewBox="0 0 240 44"
+                    className="h-10 w-full max-w-[240px]"
+                    role="presentation"
                     aria-hidden="true"
                   >
-                    {Array.from({ length: 10 }).map((_, idx) => (
-                      <span
-                        key={idx}
-                        className={cn(
-                          "h-6 w-3 rounded-[3px]",
-                          idx < 9
-                            ? "bg-accent/85"
-                            : "border border-border bg-surface-2"
-                        )}
-                      />
-                    ))}
-                  </div>
-                </div>
-
-                {/* Metric 3: Deterministic guardrails + progress bar */}
-                <div>
-                  <p className="font-mono text-xs text-muted">Rule validation</p>
-                  <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-text tabular-nums">
-                    100%
-                  </p>
-                  <p className="mt-1.5 max-w-[32ch] text-xs leading-relaxed text-muted">
-                    Schema &amp; business-rule checks before every live action
-                  </p>
-                  <div
-                    className="mt-6 h-2 w-full max-w-[240px] overflow-hidden rounded-full bg-surface-2"
-                    aria-hidden="true"
-                  >
-                    <div className="h-full w-[96%] rounded-full bg-accent/90" />
-                  </div>
+                    <defs>
+                      <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.24" />
+                        <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0 36 L38 33 L74 28 L112 24 L152 17 L194 12 L240 6 L240 44 L0 44 Z"
+                      fill="url(#spark-fill)"
+                    />
+                    <polyline
+                      points="0,36 38,33 74,28 112,24 152,17 194,12 240,6"
+                      fill="none"
+                      stroke="var(--color-accent)"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </div>
               </div>
 
-              {/* 3-Column Engineering Notes */}
-              <div className="mt-12 grid grid-cols-1 gap-6 border-t border-border/70 pt-9 md:grid-cols-3 md:gap-8">
-                {SYSTEM_NOTES.map((note) => (
-                  <div key={note.role} className="space-y-2.5">
-                    <p className="max-w-[40ch] text-xs leading-relaxed text-text/90">
-                      {note.quote}
-                    </p>
-                    <div className="text-[11px]">
-                      <p className="font-medium text-text">{note.role}</p>
-                      <p className="font-mono text-muted">{note.scope}</p>
-                    </div>
-                  </div>
-                ))}
+              {/* Metric 2: Repo analysis throughput + segmented meter */}
+              <div>
+                <p className="font-mono text-xs text-muted">RAG throughput</p>
+                <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-text tabular-nums">
+                  30+
+                </p>
+                <p className="mt-1.5 max-w-[32ch] text-xs leading-relaxed text-muted">
+                  GitHub repos analyzed into recruiter reports in &lt; 2 min
+                </p>
+                <div
+                  className="mt-5 flex items-center gap-1.5"
+                  aria-hidden="true"
+                >
+                  {Array.from({ length: 10 }).map((_, idx) => (
+                    <span
+                      key={idx}
+                      className={cn(
+                        "h-6 w-3 rounded-[3px]",
+                        idx < 9
+                          ? "bg-accent/85"
+                          : "border border-border bg-surface-2"
+                      )}
+                    />
+                  ))}
+                </div>
               </div>
-            </section>
-          </FadeInPlace>
+
+              {/* Metric 3: Deterministic guardrails + progress bar */}
+              <div>
+                <p className="font-mono text-xs text-muted">Rule validation</p>
+                <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-text tabular-nums">
+                  100%
+                </p>
+                <p className="mt-1.5 max-w-[32ch] text-xs leading-relaxed text-muted">
+                  Schema &amp; business-rule checks before every live action
+                </p>
+                <div
+                  className="mt-6 h-2 w-full max-w-[240px] overflow-hidden rounded-full bg-surface-2"
+                  aria-hidden="true"
+                >
+                  <div className="h-full w-[96%] rounded-full bg-accent/90" />
+                </div>
+              </div>
+            </AnimatedContent>
+
+            {/* 3-Column Engineering Notes */}
+            <AnimatedContent
+              distance={44}
+              duration={0.75}
+              ease="power3.out"
+              stagger={0.08}
+              threshold={0.1}
+              className="mt-12 grid grid-cols-1 gap-6 border-t border-border/70 pt-9 md:grid-cols-3 md:gap-8"
+            >
+              {SYSTEM_NOTES.map((note) => (
+                <div key={note.role} className="space-y-2.5">
+                  <p className="max-w-[40ch] text-xs leading-relaxed text-text/90">
+                    {note.quote}
+                  </p>
+                  <div className="text-[11px]">
+                    <p className="font-medium text-text">{note.role}</p>
+                    <p className="font-mono text-muted">{note.scope}</p>
+                  </div>
+                </div>
+              ))}
+            </AnimatedContent>
+          </section>
         </div>
       </div>
 
       {/* Main Content Container */}
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
-        {/* Projects — Redesigned spotlight + key-value cards with subtle scroll shift */}
+        {/* Projects — AnimatedContent staggered showcase */}
         <section
           id="projects"
           className="py-20 md:py-28"
           aria-labelledby="projects-title"
         >
-          <div className="mb-12 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <MaskedHeading
+          <AnimatedContent
+            distance={40}
+            duration={0.8}
+            ease="power3.out"
+            stagger={0.08}
+            threshold={0.1}
+            className="mb-12 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"
+          >
+            <h2
               id="projects-title"
-              lines={["Live systems & case studies"]}
               className="text-2xl font-semibold tracking-[-0.028em] sm:text-3xl lg:text-[2.15rem]"
-            />
-            <FadeInPlace>
-              <p className="max-w-[42ch] text-sm text-muted">
-                Every project below connects to a real n8n workflow.
-              </p>
-            </FadeInPlace>
-          </div>
+            >
+              Live systems &amp; case studies
+            </h2>
+            <p className="max-w-[42ch] text-sm text-muted">
+              Every project below connects to a real n8n workflow.
+            </p>
+          </AnimatedContent>
 
           <ProjectsShowcase projects={projects} />
         </section>
@@ -262,37 +293,57 @@ export default function HomePage() {
           className="grid grid-cols-1 gap-y-8 border-t border-border py-20 md:grid-cols-12 md:gap-8 md:py-28"
           aria-labelledby="about-title"
         >
-          <div className="md:col-span-4">
-            <MaskedHeading
+          <AnimatedContent
+            distance={40}
+            duration={0.8}
+            ease="power3.out"
+            stagger={0.08}
+            threshold={0.1}
+            className="md:col-span-4"
+          >
+            <h2
               id="about-title"
-              lines={["About & capabilities"]}
               className="text-2xl font-semibold tracking-[-0.028em] sm:text-3xl"
-            />
-            <FadeInPlace>
-              <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-muted">
-                Focused on reliable AI workflows where LLMs handle reasoning and
-                deterministic code enforces business rules.
-              </p>
-            </FadeInPlace>
-          </div>
-
-          <FadeInPlace className="md:col-span-8">
-            <p className="max-w-[68ch] text-base leading-relaxed text-muted">
-              {about.intro}
+            >
+              About &amp; capabilities
+            </h2>
+            <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-muted">
+              Focused on reliable AI workflows where LLMs handle reasoning and
+              deterministic code enforces business rules.
             </p>
-            <dl className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          </AnimatedContent>
+
+          <div className="md:col-span-8">
+            <AnimatedContent
+              distance={36}
+              duration={0.75}
+              ease="power3.out"
+              threshold={0.1}
+            >
+              <p className="max-w-[68ch] text-base leading-relaxed text-muted">
+                {about.intro}
+              </p>
+            </AnimatedContent>
+            <AnimatedContent
+              distance={44}
+              duration={0.75}
+              ease="power3.out"
+              stagger={0.07}
+              threshold={0.1}
+              className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2"
+            >
               {about.skills.map((s) => (
                 <div key={s.group} className="border-t border-border pt-4">
-                  <dt className="font-mono text-xs font-medium text-text">
+                  <p className="font-mono text-xs font-medium text-text">
                     {s.group}
-                  </dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-muted">
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
                     {s.items.join(" · ")}
-                  </dd>
+                  </p>
                 </div>
               ))}
-            </dl>
-          </FadeInPlace>
+            </AnimatedContent>
+          </div>
         </section>
 
         {/* Contact Rail */}
@@ -301,20 +352,41 @@ export default function HomePage() {
           className="grid grid-cols-1 gap-y-8 border-t border-border py-20 md:grid-cols-12 md:gap-8 md:py-28"
           aria-labelledby="contact-title"
         >
-          <div className="md:col-span-4">
-            <MaskedHeading
+          <AnimatedContent
+            distance={40}
+            duration={0.8}
+            ease="power3.out"
+            threshold={0.1}
+            className="md:col-span-4"
+          >
+            <h2
               id="contact-title"
-              lines={["Let’s build something real"]}
               className="text-2xl font-semibold tracking-[-0.028em] sm:text-3xl"
-            />
-          </div>
+            >
+              Let&apos;s build something real
+            </h2>
+          </AnimatedContent>
 
-          <FadeInPlace className="md:col-span-8">
-            <p className="max-w-[60ch] text-base leading-relaxed text-muted">
-              {contact.blurb}
-            </p>
-            <ul className="mt-8 divide-y divide-border border-y border-border">
-              <li className="flex flex-wrap items-center justify-between gap-3 py-4">
+          <div className="md:col-span-8">
+            <AnimatedContent
+              distance={36}
+              duration={0.75}
+              ease="power3.out"
+              threshold={0.1}
+            >
+              <p className="max-w-[60ch] text-base leading-relaxed text-muted">
+                {contact.blurb}
+              </p>
+            </AnimatedContent>
+            <AnimatedContent
+              distance={40}
+              duration={0.75}
+              ease="power3.out"
+              stagger={0.07}
+              threshold={0.1}
+              className="mt-8 divide-y divide-border border-y border-border"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <a
                   href={`mailto:${contact.email}`}
                   className="group flex min-w-0 flex-1 items-center gap-4 transition-colors duration-200 hover:text-accent"
@@ -331,7 +403,7 @@ export default function HomePage() {
                   </span>
                 </a>
                 <CopyEmailButton email={contact.email} />
-              </li>
+              </div>
               <ContactRow
                 icon={<GithubIcon />}
                 label="GitHub"
@@ -355,8 +427,8 @@ export default function HomePage() {
                   external
                 />
               ) : null}
-            </ul>
-          </FadeInPlace>
+            </AnimatedContent>
+          </div>
         </section>
       </div>
     </>
@@ -377,7 +449,7 @@ function ContactRow({
   external?: boolean;
 }) {
   return (
-    <li>
+    <div>
       <a
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -399,6 +471,6 @@ function ContactRow({
           aria-hidden
         />
       </a>
-    </li>
+    </div>
   );
 }

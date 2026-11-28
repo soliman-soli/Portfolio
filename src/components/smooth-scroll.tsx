@@ -1,11 +1,15 @@
 "use client";
 
 import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect } from "react";
 
+gsap.registerPlugin(ScrollTrigger);
+
 /**
- * Light-eased Lenis smooth scroll with native anchor link support
- * and automatic opt-out under prefers-reduced-motion.
+ * Light-eased Lenis smooth scroll synced with GSAP ScrollTrigger,
+ * with native anchor link support and reduced-motion opt-out.
  */
 export function SmoothScroll() {
   useEffect(() => {
@@ -19,6 +23,8 @@ export function SmoothScroll() {
       smoothWheel: true,
       anchors: { offset: -64 },
     });
+
+    lenis.on("scroll", ScrollTrigger.update);
 
     let rafId = 0;
     const raf = (time: number) => {
