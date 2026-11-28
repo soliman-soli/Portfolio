@@ -2,30 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
+import { NextProjectNav } from "@/components/next-project-nav";
 import { Tag } from "@/components/ui/badge";
 import { MozakraLiveDemo } from "@/features/mozakra/components/mozakra-live-demo";
 import { MozakraTeacherOverview } from "@/features/mozakra/components/mozakra-teacher-overview";
-import { siteConfig } from "@/site.config";
+import { buildProjectMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildProjectMetadata({
+  slug: "mozakra",
   title: "Mozakra · AI Study Coach",
   description:
     "Paste a lecture or upload a PDF: Gemini writes the quiz, code validates every question, and spaced repetition decides when each one comes back.",
-  openGraph: {
-    title: `Mozakra · AI Study Coach · ${siteConfig.name}`,
-    description:
-      "End-to-end n8n lecture study pack generator and Leitner spaced-repetition quiz platform backed by Gemini and Google Sheets.",
-    url: `${siteConfig.url}/projects/mozakra`,
-    siteName: siteConfig.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Mozakra · AI Study Coach · ${siteConfig.name}`,
-    description:
-      "End-to-end n8n lecture study pack generator and Leitner spaced-repetition quiz platform backed by Gemini and Google Sheets.",
-  },
-};
+});
 
 const TAGS = [
   "n8n",
@@ -345,6 +333,8 @@ export default function MozakraPage() {
           ))}
         </div>
       </section>
+
+      <NextProjectNav currentSlug="mozakra" />
     </>
   );
 }

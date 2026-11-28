@@ -1,30 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ChevronRight, Download } from "lucide-react";
+import { NextProjectNav } from "@/components/next-project-nav";
 import { Tag } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { FenjanDemo } from "@/features/fenjan/components/fenjan-demo";
-import { siteConfig } from "@/site.config";
+import { buildProjectMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildProjectMetadata({
+  slug: "fenjan-cafe",
   title: "Fenjan Café · Order by DM",
   description:
     "Coffee-shop DM ordering automation built with n8n, Gemini, Meta Graph API, Google Sheets, and Telegram.",
-  openGraph: {
-    title: `Fenjan Café · Order by DM · ${siteConfig.name}`,
-    description:
-      "Coffee-shop DM ordering automation built with n8n, Gemini, Meta Graph API, Google Sheets, and Telegram.",
-    url: `${siteConfig.url}/projects/fenjan-cafe`,
-    siteName: siteConfig.name,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Fenjan Café · Order by DM · ${siteConfig.name}`,
-    description:
-      "Coffee-shop DM ordering automation built with n8n, Gemini, Meta Graph API, Google Sheets, and Telegram.",
-  },
-};
+});
 
 const TAGS = [
   "n8n",
@@ -330,6 +318,8 @@ export default function FenjanCafePage() {
           </ol>
         </div>
       </section>
+
+      <NextProjectNav currentSlug="fenjan-cafe" />
     </>
   );
 }

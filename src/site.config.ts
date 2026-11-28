@@ -3,17 +3,18 @@
  */
 export const siteConfig = {
   name: "Soliman",
-  title: "Soliman · Backend & full-stack engineering",
+  positioning: "Backend & AI Automation Engineer",
+  title: "Soliman · Backend & AI Automation Engineer",
   description:
-    "Computer engineering student building backend-focused products and AI automations with TypeScript, Node.js and n8n.",
-  url: "https://soliman.dev",
+    "Backend & AI Automation Engineer building live LLM workflows, RAG pipelines, REST APIs, and production n8n automations with Python, TypeScript, and Next.js.",
+  url: "https://demo-workflow-one.vercel.app",
   footerNote: "Built with Next.js and n8n.",
 
   hero: {
-    eyebrow: "AI Automation & Systems Engineer",
+    eyebrow: "Backend & AI Automation Engineer",
     headline:
       "I design and ship AI workflows and backend systems that run real operations.",
-    sub: "LLM pipelines, RAG retrieval, REST APIs, and the clean interfaces on top of them — every project below runs live against real automation workflows.",
+    sub: "Backend & AI Automation Engineer building LLM pipelines, REST APIs, and deterministic workflow rules — every project below runs live against real n8n automations.",
   },
 
   highlights: [
@@ -22,12 +23,12 @@ export const siteConfig = {
       label: "Interactive n8n + Gemini workflows backed by live sheets and messaging",
     },
     {
-      value: "30+ repos / < 2 min",
-      label: "Automated GitHub candidate analysis with LangChain, CodeBERT, and Qdrant",
+      value: "4 live channels",
+      label: "WhatsApp, Telegram, Meta DM, Gmail, and server-side REST API proxies",
     },
     {
-      value: "Multi-channel",
-      label: "WhatsApp, Telegram, Meta DM, Gmail, and REST API orchestration",
+      value: "100% rule-checked",
+      label: "Deterministic code & Zod validation before every price, Rx, or quiz action",
     },
     {
       value: "Full-stack core",
@@ -37,7 +38,7 @@ export const siteConfig = {
 
   about: {
     intro:
-      "AI Automation Engineer & Computer Engineer who builds LLM-powered workflows, Retrieval-Augmented Generation (RAG) pipelines, and REST APIs in Python. Automated the analysis of 30+ GitHub repositories per candidate into structured recruiter reports in under 2 minutes using LangChain, CodeBERT, and the Gemini API. Experienced in vector databases (Qdrant), hybrid retrieval, third-party API integration, and Docker deployment. Seeking an AI automation role focused on LLM integration and workflow automation.",
+      "Backend & AI Automation Engineer and Computer Engineer building LLM-powered workflows, Retrieval-Augmented Generation (RAG) pipelines, and production REST APIs in Python and TypeScript. Experienced in vector databases (Qdrant), hybrid retrieval, third-party API and messaging integrations (WhatsApp, Telegram, Meta Graph API, Google Workspace), and Docker deployment. Every project on this site is connected to live automation workflows you can test end to end.",
     skills: [
       {
         group: "AI & Automation",
@@ -95,14 +96,14 @@ export const siteConfig = {
       {
         group: "Languages & Frontend",
         items: [
-          "Python",
+          "TypeScript",
           "JavaScript (ES6+)",
+          "Next.js",
+          "React",
           "C++",
           "PHP",
-          "React",
           "HTML5",
           "CSS3",
-          "AJAX",
         ],
       },
     ],
@@ -110,7 +111,7 @@ export const siteConfig = {
 
   contact: {
     blurb:
-      "Open to AI automation, backend, and full-stack roles or internships. Email is the fastest way to reach me.",
+      "Open to Backend & AI Automation Engineer roles and internships. Email is the fastest way to reach me.",
     email: "soliman.solim22@gmail.com",
     github: "https://github.com/soliman-soli",
     linkedin: "https://www.linkedin.com/in/soliman-ahmed-software",

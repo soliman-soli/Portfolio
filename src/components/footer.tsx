@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/site.config";
 
 export function Footer() {
@@ -46,6 +46,17 @@ export function Footer() {
             className="transition-colors duration-200 hover:text-accent"
           >
             Email
+          </a>
+          <a
+            href="#main"
+            className="group inline-flex items-center gap-1 transition-colors duration-200 hover:text-accent"
+          >
+            <span>Top</span>
+            <ArrowUp
+              className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5"
+              strokeWidth={1.5}
+              aria-hidden
+            />
           </a>
         </div>
       </div>

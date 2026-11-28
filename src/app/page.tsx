@@ -187,14 +187,14 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Metric 2: Repo analysis throughput + segmented meter */}
+              {/* Metric 2: Multi-channel integrations + segmented meter */}
               <div>
-                <p className="font-mono text-xs text-muted">RAG throughput</p>
+                <p className="font-mono text-xs text-muted">Live channels</p>
                 <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-text tabular-nums">
-                  30+
+                  4+
                 </p>
                 <p className="mt-1.5 max-w-[32ch] text-xs leading-relaxed text-muted">
-                  GitHub repos analyzed into recruiter reports in &lt; 2 min
+                  WhatsApp, Telegram, Meta DM, Gmail &amp; REST API proxies
                 </p>
                 <div
                   className="mt-5 flex items-center gap-1.5"

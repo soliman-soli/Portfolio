@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, LayoutDashboard } from "lucide-react";
+import { NextProjectNav } from "@/components/next-project-nav";
 import { Tag } from "@/components/ui/badge";
+import { buildProjectMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildProjectMetadata({
+  slug: "hr-system",
   title: "HR Demo",
-  description: "AI-powered HR for candidates and recruiters, built with n8n, Gemini, Google Sheets and Next.js.",
-};
+  description:
+    "AI-powered HR for candidates and recruiters, built with n8n, Gemini, Google Sheets and Next.js.",
+});
 
 const demos = [
   {
@@ -109,14 +113,16 @@ export default function HrSystemPage() {
         </ul>
 
         <Link
-          href="/projects/hr-system/hr"
-          className="mt-5 flex items-center gap-3 rounded-[var(--radius-card)] border border-dashed border-border px-5 py-4 text-sm text-muted transition-colors hover:border-accent/40 hover:text-text"
+          href="/projects/hr-system/hr/dashboard"
+          className="surface-card mt-5 flex items-center gap-3 px-5 py-4 text-sm text-muted transition-colors hover:border-accent/45 hover:text-text"
         >
-          <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden />
+          <LayoutDashboard className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} aria-hidden />
           <span className="flex-1">
-            <span className="font-medium text-text">For the HR team:</span> recruiter dashboard, screening sheet and system health
+            <span className="font-medium text-text">For the HR team:</span> open the live recruiter
+            dashboard, screening sheet and system health{" "}
+            <span className="font-mono text-xs text-accent">(open demo access)</span>
           </span>
-          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+          <ArrowRight className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} aria-hidden />
         </Link>
       </section>
 
@@ -150,7 +156,7 @@ export default function HrSystemPage() {
 
           <CaseSection title="Screening rules">
             <p>Every application gets a 0 to 100 match score. The score decides what happens automatically:</p>
-            <div className="mt-4 overflow-hidden rounded-[var(--radius-btn)] border border-border">
+            <div className="mt-4 overflow-x-auto rounded-[var(--radius-btn)] border border-border">
               <table className="w-full text-left text-sm">
                 <thead className="bg-surface-2 text-xs uppercase tracking-[0.08em] text-muted">
                   <tr>
@@ -201,6 +207,8 @@ export default function HrSystemPage() {
           </CaseSection>
         </div>
       </article>
+
+      <NextProjectNav currentSlug="hr-system" />
     </>
   );
 }

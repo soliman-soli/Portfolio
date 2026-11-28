@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { NextProjectNav } from "@/components/next-project-nav";
 import { Tag } from "@/components/ui/badge";
 import { Notice } from "@/components/ui/states";
 import { PharmacyCaseStudy } from "@/features/pharmacy/components/pharmacy-case-study";
 import { PharmacySimulator } from "@/features/pharmacy/components/pharmacy-simulator";
+import { buildProjectMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildProjectMetadata({
+  slug: "pharmacy-system",
   title: "Dawaa Pharmacy",
   description:
     "WhatsApp pharmacy ordering simulator: AI parses requests and prescriptions, auto-reserves safe orders, and routes prescriptions to a pharmacist on Telegram.",
-};
+});
 
 const TAGS = [
   "n8n",
@@ -76,6 +79,8 @@ export default function PharmacySystemPage() {
 
       {/* Case Study */}
       <PharmacyCaseStudy />
+
+      <NextProjectNav currentSlug="pharmacy-system" />
     </>
   );
 }

@@ -291,6 +291,23 @@ export function PharmacySimulator() {
   const pendingCardsCount =
     state?.telegram_cards.filter((c) => c.status === "pending").length ?? 0;
 
+  const tabOrder: readonly MobileTab[] = ["customer", "log", "pharmacist"];
+  function handleTabKeyDown(e: React.KeyboardEvent, idx: number) {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setMobileTab(tabOrder[(idx + 1) % tabOrder.length]);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setMobileTab(tabOrder[(idx - 1 + tabOrder.length) % tabOrder.length]);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setMobileTab(tabOrder[0]);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setMobileTab(tabOrder[tabOrder.length - 1]);
+    }
+  }
+
   return (
     <div className="space-y-6">
       {/* Mobile-only simulator view switcher */}
@@ -315,13 +332,17 @@ export function PharmacySimulator() {
                     : "Pharmacist",
               },
             ] as const
-          ).map((t) => (
+          ).map((t, idx) => (
             <button
               key={t.key}
+              id={`pharmacy-tab-${t.key}`}
               type="button"
               role="tab"
               aria-selected={mobileTab === t.key}
+              aria-controls={`pharmacy-panel-${t.key}`}
+              tabIndex={mobileTab === t.key ? 0 : -1}
               onClick={() => setMobileTab(t.key)}
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
               className={cn(
                 "rounded-[8px] px-2.5 py-2 text-xs font-medium transition-colors",
                 mobileTab === t.key
@@ -337,7 +358,12 @@ export function PharmacySimulator() {
 
       {/* 3-Column Simulator (Desktop grid / Mobile tabbed stack) */}
       <div className="grid gap-5 lg:grid-cols-3">
-        <div className={cn(mobileTab !== "customer" && "hidden lg:block")}>
+        <div
+          id="pharmacy-panel-customer"
+          role="tabpanel"
+          aria-labelledby="pharmacy-tab-customer"
+          className={cn(mobileTab !== "customer" && "hidden lg:block")}
+        >
           <WhatsAppPanel
             messages={state?.messages ?? []}
             previews={imagePreviews}
@@ -351,7 +377,12 @@ export function PharmacySimulator() {
           />
         </div>
 
-        <div className={cn(mobileTab !== "log" && "hidden lg:block")}>
+        <div
+          id="pharmacy-panel-log"
+          role="tabpanel"
+          aria-labelledby="pharmacy-tab-log"
+          className={cn(mobileTab !== "log" && "hidden lg:block")}
+        >
           <ExecutionLogPanel
             execution={activeExecution}
             visibleCount={visibleSteps}
@@ -362,7 +393,12 @@ export function PharmacySimulator() {
           />
         </div>
 
-        <div className={cn(mobileTab !== "pharmacist" && "hidden lg:block")}>
+        <div
+          id="pharmacy-panel-pharmacist"
+          role="tabpanel"
+          aria-labelledby="pharmacy-tab-pharmacist"
+          className={cn(mobileTab !== "pharmacist" && "hidden lg:block")}
+        >
           <TelegramPanel
             cards={state?.telegram_cards ?? []}
             blockedMessages={blockedMessages}

@@ -159,6 +159,7 @@ export function FenjanDemo() {
   const [notConnected, setNotConnected] = useState(false);
   const [mobileTab, setMobileTab] = useState<"chat" | "kitchen" | "side">("chat");
   const [staffAlerts, setStaffAlerts] = useState<StaffAlertItem[]>([]);
+  const [seenAlertsCount, setSeenAlertsCount] = useState(0);
 
   // Latest workflow metadata driven strictly by n8n responses
   const [cart, setCart] = useState<FenjanCart | null>(null);
@@ -541,49 +542,66 @@ export function FenjanDemo() {
           aria-label="Fenjan demo views"
           className="grid grid-cols-3 gap-1 rounded-[var(--radius-btn)] border border-border bg-surface-2 p-1"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mobileTab === "chat"}
-            onClick={() => setMobileTab("chat")}
-            className={cn(
-              "rounded-[8px] px-2.5 py-2 text-xs font-medium transition-colors",
-              mobileTab === "chat"
-                ? "bg-surface text-text shadow-sm"
-                : "text-muted hover:text-text"
-            )}
-          >
-            Chat
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mobileTab === "kitchen"}
-            onClick={() => setMobileTab("kitchen")}
-            className={cn(
-              "rounded-[8px] px-2.5 py-2 text-xs font-medium transition-colors",
-              mobileTab === "kitchen"
-                ? "bg-surface text-text shadow-sm"
-                : "text-muted hover:text-text"
-            )}
-          >
-            Kitchen{staffAlerts.length > 0 ? ` (${staffAlerts.length})` : ""}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mobileTab === "side"}
-            onClick={() => setMobileTab("side")}
-            className={cn(
-              "rounded-[8px] px-2.5 py-2 text-xs font-medium transition-colors",
-              mobileTab === "side"
-                ? "bg-surface text-text shadow-sm"
-                : "text-muted hover:text-text"
-            )}
-          >
-            Cart & Special
-            {cart && cart.items.length > 0 ? ` (${cart.items.length})` : ""}
-          </button>
+          {(
+            [
+              { key: "chat", label: "Chat", hasDot: false },
+              {
+                key: "kitchen",
+                label: `Kitchen${staffAlerts.length > 0 ? ` (${staffAlerts.length})` : ""}`,
+                hasDot: mobileTab !== "kitchen" && staffAlerts.length > seenAlertsCount,
+              },
+              {
+                key: "side",
+                label: `Cart & Special${cart && cart.items.length > 0 ? ` (${cart.items.length})` : ""}`,
+                hasDot: false,
+              },
+            ] as const
+          ).map((t, idx, all) => {
+            const activate = (nextKey: "chat" | "kitchen" | "side") => {
+              setMobileTab(nextKey);
+              if (nextKey === "kitchen") setSeenAlertsCount(staffAlerts.length);
+            };
+            return (
+              <button
+                key={t.key}
+                id={`fenjan-tab-${t.key}`}
+                type="button"
+                role="tab"
+                aria-selected={mobileTab === t.key}
+                tabIndex={mobileTab === t.key ? 0 : -1}
+                onClick={() => activate(t.key)}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowRight") {
+                    e.preventDefault();
+                    activate(all[(idx + 1) % all.length].key);
+                  } else if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    activate(all[(idx - 1 + all.length) % all.length].key);
+                  } else if (e.key === "Home") {
+                    e.preventDefault();
+                    activate(all[0].key);
+                  } else if (e.key === "End") {
+                    e.preventDefault();
+                    activate(all[all.length - 1].key);
+                  }
+                }}
+                className={cn(
+                  "inline-flex items-center justify-center gap-1.5 rounded-[8px] px-2.5 py-2 text-xs font-medium transition-colors",
+                  mobileTab === t.key
+                    ? "bg-surface text-text shadow-sm"
+                    : "text-muted hover:text-text"
+                )}
+              >
+                <span>{t.label}</span>
+                {t.hasDot ? (
+                  <span
+                    className="animate-live-pulse h-1.5 w-1.5 rounded-full bg-accent"
+                    aria-label="New kitchen alert"
+                  />
+                ) : null}
+              </button>
+            );
+          })}
         </div>
       </div>
 

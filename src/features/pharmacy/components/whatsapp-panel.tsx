@@ -302,25 +302,30 @@ export function WhatsAppPanel({
           className="mt-2 flex flex-wrap gap-1.5"
           aria-label="Quick-reply examples"
         >
-          {QUICK_CHIPS.map((chip) => (
-            <button
-              key={chip.label}
-              type="button"
-              disabled={sending}
-              onClick={() => {
-                setUploadError(null);
-                if (chip.kind === "photo") {
-                  onSendSampleRx();
-                } else {
-                  onSendText(chip.value);
-                }
-              }}
-              className="rounded-full border border-[#2a3b42] bg-[#1a252a] px-2.5 py-1 text-[11px] text-[#c7d4cf] transition-colors hover:border-[#25d366]/60 hover:bg-[#213338] hover:text-white disabled:opacity-50"
-            >
-              {chip.kind === "photo" ? "📷 " : ""}
-              {chip.label}
-            </button>
-          ))}
+          {QUICK_CHIPS.map((chip) => {
+            const isArabic = /[\u0600-\u06FF]/.test(chip.label);
+            return (
+              <button
+                key={chip.label}
+                type="button"
+                lang={isArabic ? "ar" : "en"}
+                dir={isArabic ? "rtl" : "ltr"}
+                disabled={sending}
+                onClick={() => {
+                  setUploadError(null);
+                  if (chip.kind === "photo") {
+                    onSendSampleRx();
+                  } else {
+                    onSendText(chip.value);
+                  }
+                }}
+                className="rounded-full border border-[#2a3b42] bg-[#1a252a] px-2.5 py-1 text-[11px] text-[#c7d4cf] transition-colors hover:border-[#25d366]/60 hover:bg-[#213338] hover:text-white disabled:opacity-50"
+              >
+                {chip.kind === "photo" ? "📷 " : ""}
+                {chip.label}
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>
