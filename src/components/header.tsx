@@ -21,28 +21,46 @@ export function Header() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<string | null>(null);
 
-  // Track visible homepage section for sliding active indicator
+  // Deterministic scroll-spy for active homepage section (never gets stuck)
   useEffect(() => {
     if (pathname !== "/") return undefined;
-    const ids = ["projects", "about", "contact"];
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (!elements.length) return undefined;
+    const ids = ["projects", "about", "contact"] as const;
+    let rafId = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+    const updateActive = () => {
+      rafId = 0;
+      const doc = document.documentElement;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 24) {
+        setActiveSection("contact");
+        return;
+      }
+      const triggerY = Math.min(window.innerHeight * 0.35, 280);
+      let current: string | null = null;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          current = id;
         }
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.3, 0.6] }
-    );
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      }
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("hashchange", onScroll);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("hashchange", onScroll);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -107,6 +125,16 @@ export function Header() {
                   key={l.href}
                   href={l.href}
                   onMouseEnter={() => setHovered(l.href)}
+                  onClick={() => {
+                    setHovered(null);
+                    if (pathname === "/") {
+                      setActiveSection(l.sectionId);
+                      const el = document.getElementById(l.sectionId);
+                      if (el) {
+                        el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }
+                  }}
                   className="relative px-3.5 py-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:text-text"
                 >
                   {showIndicator ? (
