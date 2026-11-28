@@ -3,6 +3,7 @@ import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { GradualBlur } from "@/components/gradual-blur";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ToastProvider } from "@/components/ui/toast";
@@ -76,6 +77,19 @@ export default function RootLayout({
               {children}
             </main>
             <Footer />
+            <GradualBlur
+              target="page"
+              position="bottom"
+              height="5.5rem"
+              strength={1.8}
+              layers={8}
+              curve="bezier"
+              exponential
+              tint="rgba(6, 8, 7, 0.72)"
+              autoHide
+              zIndex={40}
+              className="no-print"
+            />
           </ToastProvider>
         </MotionProvider>
       </body>
