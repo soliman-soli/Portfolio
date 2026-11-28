@@ -7,16 +7,10 @@ export function Footer() {
     <footer className="no-print relative isolate overflow-hidden border-t border-border/80">
       <FooterDitherBg />
       <div className="mx-auto flex max-w-[1120px] flex-col items-start justify-between gap-5 px-4 py-14 text-sm text-muted sm:flex-row sm:items-center sm:px-6 sm:py-16">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-center">
           <span className="font-heading font-semibold tracking-[-0.02em] text-text">
             {siteConfig.name}
             <span className="text-accent">.</span>
-          </span>
-          <span className="text-border" aria-hidden>
-            /
-          </span>
-          <span className="font-mono text-xs text-muted">
-            Next.js · TypeScript · n8n
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-5 sm:gap-6">
