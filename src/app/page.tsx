@@ -6,31 +6,11 @@ import { CopyEmailButton } from "@/components/copy-email-button";
 import { HeroPrismBg } from "@/components/hero-prism-bg";
 import { ProjectsShowcase } from "@/components/projects-showcase";
 import { SkillsLogoLoop } from "@/components/skills-logo-loop";
+import { TelemetryBand } from "@/components/telemetry-band";
 import { WarpText } from "@/components/warp-text";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/site.config";
-
-const SYSTEM_NOTES = [
-  {
-    quote:
-      "Every AI demo runs against live n8n webhooks — no fake replies, no hardcoded prices, no simulated backends.",
-    role: "Live-first architecture",
-    scope: "HR · Pharmacy · Café · Mozakra",
-  },
-  {
-    quote:
-      "LLMs handle extraction, language, and drafting; deterministic code and Google Sheets enforce rules, pricing, and safety.",
-    role: "Hybrid AI + rules",
-    scope: "Gemini · TypeScript · Zod",
-  },
-  {
-    quote:
-      "When an order needs a pharmacist, a café needs a human, or a CV needs review, Telegram alerts hand off with full context.",
-    role: "Human-in-the-loop",
-    scope: "Telegram · WhatsApp · Gmail",
-  },
-] as const;
 
 export default function HomePage() {
   const { hero, about, contact, projects } = siteConfig;
@@ -38,7 +18,7 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Full-bleed WebGL2 Prism Canvas — Hero + Telemetry Band */}
+      {/* Full-bleed WebGL2 Prism Canvas — Hero only (flat dark surface below) */}
       <div className="relative isolate overflow-hidden border-b border-border/80">
         <HeroPrismBg />
 
@@ -135,127 +115,11 @@ export default function HomePage() {
               </AnimatedContent>
             </div>
           </section>
-
-          {/* 3-Column Telemetry Band */}
-          <section
-            aria-label="Engineering metrics"
-            className="border-t border-border/70 py-12 sm:py-16"
-          >
-            <AnimatedContent
-              distance={52}
-              duration={0.8}
-              ease="power3.out"
-              stagger={0.08}
-              threshold={0.1}
-              className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8"
-            >
-              {/* Metric 1: Live systems + sparkline */}
-              <div>
-                <p className="font-mono text-xs text-muted">Live systems</p>
-                <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-text tabular-nums">
-                  4
-                </p>
-                <p className="mt-1.5 max-w-[32ch] text-xs leading-relaxed text-muted">
-                  n8n + Gemini workflows running end to end
-                </p>
-                <div className="mt-4">
-                  <svg
-                    viewBox="0 0 240 44"
-                    className="h-10 w-full max-w-[240px]"
-                    role="presentation"
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="var(--color-accent)" stopOpacity="0.24" />
-                        <stop offset="100%" stopColor="var(--color-accent)" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M0 36 L38 33 L74 28 L112 24 L152 17 L194 12 L240 6 L240 44 L0 44 Z"
-                      fill="url(#spark-fill)"
-                    />
-                    <polyline
-                      points="0,36 38,33 74,28 112,24 152,17 194,12 240,6"
-                      fill="none"
-                      stroke="var(--color-accent)"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-              </div>
-
-              {/* Metric 2: Multi-channel integrations + segmented meter */}
-              <div>
-                <p className="font-mono text-xs text-muted">Live channels</p>
-                <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-text tabular-nums">
-                  4+
-                </p>
-                <p className="mt-1.5 max-w-[32ch] text-xs leading-relaxed text-muted">
-                  WhatsApp, Telegram, Meta DM, Gmail &amp; REST API proxies
-                </p>
-                <div
-                  className="mt-5 flex items-center gap-1.5"
-                  aria-hidden="true"
-                >
-                  {Array.from({ length: 10 }).map((_, idx) => (
-                    <span
-                      key={idx}
-                      className={cn(
-                        "h-6 w-3 rounded-[3px]",
-                        idx < 9
-                          ? "bg-accent/85"
-                          : "border border-border bg-surface-2"
-                      )}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {/* Metric 3: Deterministic guardrails + progress bar */}
-              <div>
-                <p className="font-mono text-xs text-muted">Rule validation</p>
-                <p className="mt-2 font-heading text-4xl font-semibold tracking-tight text-text tabular-nums">
-                  100%
-                </p>
-                <p className="mt-1.5 max-w-[32ch] text-xs leading-relaxed text-muted">
-                  Schema &amp; business-rule checks before every live action
-                </p>
-                <div
-                  className="mt-6 h-2 w-full max-w-[240px] overflow-hidden rounded-full bg-surface-2"
-                  aria-hidden="true"
-                >
-                  <div className="h-full w-[96%] rounded-full bg-accent/90" />
-                </div>
-              </div>
-            </AnimatedContent>
-
-            {/* 3-Column Engineering Notes */}
-            <AnimatedContent
-              distance={44}
-              duration={0.75}
-              ease="power3.out"
-              stagger={0.08}
-              threshold={0.1}
-              className="mt-12 grid grid-cols-1 gap-6 border-t border-border/70 pt-9 md:grid-cols-3 md:gap-8"
-            >
-              {SYSTEM_NOTES.map((note) => (
-                <div key={note.role} className="space-y-2.5">
-                  <p className="max-w-[40ch] text-xs leading-relaxed text-text/90">
-                    {note.quote}
-                  </p>
-                  <div className="text-[11px]">
-                    <p className="font-medium text-text">{note.role}</p>
-                    <p className="font-mono text-muted">{note.scope}</p>
-                  </div>
-                </div>
-              ))}
-            </AnimatedContent>
-          </section>
         </div>
       </div>
+
+      {/* Unified 3-Column Proof & Principles Band on flat dark surface */}
+      <TelemetryBand />
 
       {/* Main Content Container */}
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
