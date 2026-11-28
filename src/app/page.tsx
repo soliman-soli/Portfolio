@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileText, Mail } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, Mail, Send } from "lucide-react";
 import { AnimatedContent } from "@/components/animated-content";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { CopyEmailButton } from "@/components/copy-email-button";
@@ -274,7 +274,17 @@ export default function HomePage() {
                     {contact.email}
                   </span>
                 </a>
-                <CopyEmailButton email={contact.email} />
+                <div className="flex shrink-0 items-center gap-2">
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-btn)] border border-accent/35 bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent transition-colors duration-200 hover:border-accent hover:bg-accent hover:text-bg"
+                    aria-label={`Send an email to ${contact.email}`}
+                  >
+                    <Send className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
+                    <span>Send email</span>
+                  </a>
+                  <CopyEmailButton email={contact.email} />
+                </div>
               </div>
               <ContactRow
                 icon={<GithubIcon />}
