@@ -49,6 +49,17 @@ export default function HomePage() {
             aria-labelledby="hero-title"
           >
             <div className="max-w-3xl">
+              <AnimatedContent
+                trigger="mount"
+                distance={20}
+                duration={0.65}
+                ease="power3.out"
+                delay={0.04}
+              >
+                <p className="mb-3 font-heading text-2xl font-bold tracking-[-0.03em] text-text sm:text-3xl">
+                  Soliman<span className="text-accent">.</span>
+                </p>
+              </AnimatedContent>
               <h1 id="hero-title" className="sr-only">
                 {hero.headline}
               </h1>

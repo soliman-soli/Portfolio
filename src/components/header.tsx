@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { siteConfig } from "@/site.config";
 import { EDITORIAL_EASE } from "@/components/motion-primitives";
@@ -60,18 +60,31 @@ export function Header() {
     <>
       <header className="no-print sticky top-0 z-50 border-b border-border/80 bg-bg/80 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-4 px-4 sm:px-6">
-          {/* Brand mark */}
+          {/* Brand logo mark (S/) */}
           <Link
             href="/"
-            className="group inline-flex items-center gap-2.5 font-heading text-[16px] font-semibold tracking-tight text-text transition-colors duration-200 hover:text-accent"
+            aria-label={`${siteConfig.name} — Home`}
+            className="group inline-flex items-center transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105"
           >
-            <span
-              className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-accent/15 border border-accent/35 text-accent transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-              aria-hidden
+            <svg
+              viewBox="0 0 64 64"
+              className="h-8 w-8 rounded-[8px] border border-border/90 bg-[#0B0E0C] transition-colors duration-200 group-hover:border-accent/50"
+              fill="none"
+              aria-hidden="true"
             >
-              <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </span>
-            <span>{siteConfig.name}</span>
+              <text
+                x="11"
+                y="45"
+                fill="#F4F7F4"
+                fontFamily="var(--font-heading), system-ui, sans-serif"
+                fontSize="36"
+                fontWeight="900"
+                letterSpacing="-2"
+              >
+                S
+              </text>
+              <path d="M44.5 16L33.5 48H41.5L52.5 16H44.5Z" fill="#C8F542" />
+            </svg>
           </Link>
 
           {/* Desktop nav links with sliding active/hover indicator */}
