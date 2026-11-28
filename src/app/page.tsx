@@ -7,6 +7,7 @@ import { HeroPrismBg } from "@/components/hero-prism-bg";
 import { HeroReveal } from "@/components/hero-reveal";
 import { FadeInPlace, MaskedHeading } from "@/components/motion-primitives";
 import { ProjectsShowcase } from "@/components/projects-showcase";
+import { WarpText } from "@/components/warp-text";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/site.config";
@@ -49,14 +50,31 @@ export default function HomePage() {
             aria-labelledby="hero-title"
           >
             <div className="lg:col-span-7">
-              <HeroReveal delay={0} y={14}>
-                <h1
-                  id="hero-title"
-                  className="text-[2.125rem] font-semibold leading-[1.06] tracking-[-0.032em] text-text sm:text-[2.95rem] lg:text-[3.4rem]"
-                >
-                  {hero.headline}
-                </h1>
-              </HeroReveal>
+              <h1 id="hero-title" className="sr-only">
+                {hero.headline}
+              </h1>
+              <WarpText
+                text={"I design and ship\nAI workflows and systems\nthat run real operations."}
+                align="left"
+                warpStrength={0.07}
+                warpScale={1.7}
+                speed={0.5}
+                lens="bulge"
+                pointerInfluence={0.42}
+                pointerStrength={0.36}
+                refraction={0.018}
+                chromatic={0.32}
+                idleDrift={0.18}
+                ripple
+                clickRipple
+                intro
+                color={null}
+                fontSize="clamp(2.15rem, 4.4vw, 3.45rem)"
+                fontWeight={700}
+                letterSpacing="-0.04em"
+                lineHeight={1.06}
+                className="h-[190px] sm:h-[220px] lg:h-[245px] text-text"
+              />
 
               <HeroReveal delay={0.14} y={8}>
                 <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-muted sm:text-[17px]">
