@@ -3,6 +3,7 @@ import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { GradualBlur } from "@/components/gradual-blur";
+import { PageLightfallBg } from "@/components/page-lightfall-bg";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ToastProvider } from "@/components/ui/toast";
@@ -62,6 +63,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-screen flex-col">
         <MotionProvider>
+          <PageLightfallBg />
           <SmoothScroll />
           <ToastProvider>
             <a

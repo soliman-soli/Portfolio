@@ -58,7 +58,7 @@ export function TelemetryBand() {
   return (
     <section
       aria-label="Engineering architecture highlights"
-      className="border-b border-border bg-bg py-12 sm:py-14"
+      className="border-b border-border bg-bg/75 py-12 backdrop-blur-sm sm:py-14"
     >
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
         <AnimatedContent
