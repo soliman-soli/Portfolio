@@ -3,7 +3,6 @@ import { ArrowRight, ArrowUpRight, FileText, Mail } from "lucide-react";
 import { AnimatedContent } from "@/components/animated-content";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { CopyEmailButton } from "@/components/copy-email-button";
-import { HeroPipeline } from "@/components/hero-pipeline";
 import { HeroPrismBg } from "@/components/hero-prism-bg";
 import { ProjectsShowcase } from "@/components/projects-showcase";
 import { SkillsLogoLoop } from "@/components/skills-logo-loop";
@@ -46,10 +45,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
           {/* Hero — Orchestrated mount sequence with WarpText + AnimatedContent */}
           <section
-            className="grid grid-cols-1 items-center gap-y-10 pb-16 pt-16 sm:pt-24 lg:grid-cols-12 lg:gap-12 lg:pb-24 lg:pt-28"
+            className="pb-16 pt-16 sm:pt-24 lg:pb-24 lg:pt-28"
             aria-labelledby="hero-title"
           >
-            <div className="lg:col-span-7">
+            <div className="max-w-3xl">
               <h1 id="hero-title" className="sr-only">
                 {hero.headline}
               </h1>
@@ -71,11 +70,11 @@ export default function HomePage() {
                 clickRipple
                 intro
                 color={null}
-                fontSize="clamp(2.15rem, 4.4vw, 3.45rem)"
+                fontSize="clamp(2.25rem, 5vw, 3.85rem)"
                 fontWeight={700}
                 letterSpacing="-0.04em"
                 lineHeight={1.06}
-                className="h-[190px] text-text sm:h-[220px] lg:h-[245px]"
+                className="h-[200px] text-text sm:h-[235px] lg:h-[265px]"
               />
 
               <AnimatedContent
@@ -108,7 +107,7 @@ export default function HomePage() {
                       "bg-surface/75 px-6 backdrop-blur-sm"
                     )}
                   >
-                    Get in touch
+                    Contact
                   </Link>
                   {hasResume ? (
                     <a
@@ -124,17 +123,6 @@ export default function HomePage() {
                 </div>
               </AnimatedContent>
             </div>
-
-            <AnimatedContent
-              trigger="mount"
-              distance={48}
-              duration={0.85}
-              ease="power3.out"
-              delay={0.3}
-              className="lg:col-span-5"
-            >
-              <HeroPipeline />
-            </AnimatedContent>
           </section>
 
           {/* 3-Column Telemetry Band */}

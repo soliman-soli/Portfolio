@@ -74,7 +74,7 @@ export function Header() {
             <span>{siteConfig.name}</span>
           </Link>
 
-          {/* Centered nav links with sliding active/hover indicator */}
+          {/* Desktop nav links with sliding active/hover indicator */}
           <nav
             className="hidden items-center gap-1 md:flex"
             aria-label="Main"
@@ -121,26 +121,6 @@ export function Header() {
               </a>
             ) : null}
           </nav>
-
-          {/* Right status pill + soft green CTA */}
-          <div className="hidden items-center gap-3 md:flex">
-            <span
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-2.5 py-1 font-mono text-[11px] text-muted"
-              title="Open to AI automation, backend, and full-stack roles"
-            >
-              <span
-                className="animate-live-pulse h-1.5 w-1.5 rounded-full bg-accent"
-                aria-hidden
-              />
-              open to roles
-            </span>
-            <Link
-              href="/#contact"
-              className="inline-flex h-9 items-center justify-center rounded-[var(--radius-btn)] bg-accent px-4 text-xs font-semibold text-accent-contrast transition-colors duration-200 hover:bg-accent-hover"
-            >
-              Get in touch
-            </Link>
-          </div>
 
           {/* Mobile menu pill trigger */}
           <button
@@ -231,14 +211,7 @@ export function Header() {
               </ul>
             </nav>
 
-            <div className="space-y-4">
-              <Link
-                href="/#contact"
-                onClick={() => setOpen(false)}
-                className="flex h-11 w-full items-center justify-center rounded-[var(--radius-btn)] bg-accent text-sm font-semibold text-accent-contrast transition-colors hover:bg-accent-hover"
-              >
-                Get in touch
-              </Link>
+            <div>
               <p className="font-mono text-xs text-muted">
                 {siteConfig.contact.email}
               </p>

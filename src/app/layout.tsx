@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/motion-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { GradualBlur } from "@/components/gradual-blur";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -64,7 +63,6 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col">
         <MotionProvider>
           <SmoothScroll />
-          <ScrollProgress />
           <ToastProvider>
             <a
               href="#main"
