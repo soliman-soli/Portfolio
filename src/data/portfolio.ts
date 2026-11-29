@@ -21,7 +21,7 @@ export interface BuildStep {
 
 export interface SkillGroup {
   readonly group: string;
-  readonly icon: "ai" | "backend" | "data" | "security" | "languages";
+  readonly icon: "ai" | "backend" | "data" | "security" | "languages" | "cloud";
   readonly items: readonly string[];
 }
 
@@ -152,30 +152,60 @@ export const portfolioData = {
         icon: "ai",
         items: [
           "RAG",
-          "Agentic automation",
+          "AI Agents",
+          "LLM APIs",
+          "MCP",
+          "Vector DBs",
           "n8n",
-          "Deep learning fundamentals",
+          "Prompt & Eval",
         ],
       },
       {
         group: "Backend",
         icon: "backend",
-        items: ["PHP (CakePHP, Laravel)", "Node.js / TypeScript (learning)"],
+        items: [
+          "Node.js",
+          "TypeScript",
+          "REST APIs",
+          "PostgreSQL",
+          "Redis",
+          "Auth (JWT/OAuth)",
+          "Laravel",
+        ],
       },
       {
         group: "Data",
         icon: "data",
-        items: ["SQL", "Python (Pandas, NumPy)"],
+        items: [
+          "SQL",
+          "PostgreSQL",
+          "Python",
+          "Pandas",
+          "ETL Pipelines",
+          "Data Modeling",
+        ],
       },
       {
         group: "Security & Systems",
         icon: "security",
-        items: ["Penetration testing", "DevSecOps", "Linux (Red Hat)"],
+        items: [
+          "Penetration Testing",
+          "OWASP Top 10",
+          "DevSecOps",
+          "Secure Code Review",
+          "Burp Suite",
+          "Linux (RHEL)",
+        ],
       },
       {
         group: "Languages",
         icon: "languages",
-        items: ["C++", "Python", "JavaScript", "PHP"],
+        items: ["Python", "TypeScript", "JavaScript", "C++", "SQL", "Bash"],
+      },
+      {
+        group: "Cloud & DevOps",
+        icon: "cloud",
+        items: ["Docker", "GitHub Actions", "CI/CD", "AWS", "Nginx"],
       },
     ] as readonly SkillGroup[],
   },

@@ -1,4 +1,4 @@
-import { Code2, Cpu, Database, Server, Shield } from "lucide-react";
+import { Cloud, Code2, Cpu, Database, Server, Shield } from "lucide-react";
 import { AnimatedContent } from "@/components/animated-content";
 import { SkillsLogoLoop } from "@/components/skills-logo-loop";
 import { portfolioData, type SkillGroup } from "@/data/portfolio";
@@ -9,6 +9,7 @@ const GROUP_ICONS: Record<SkillGroup["icon"], typeof Cpu> = {
   data: Database,
   security: Shield,
   languages: Code2,
+  cloud: Cloud,
 };
 
 export function SkillsSection() {
@@ -50,7 +51,7 @@ export function SkillsSection() {
           return (
             <article
               key={group.group}
-              className="surface-card flex flex-col bg-surface/85 p-5 backdrop-blur-md transition-colors duration-200 hover:border-accent/35"
+              className="surface-card flex h-full flex-col bg-surface/85 p-5 backdrop-blur-md transition-colors duration-200 hover:border-accent/35"
             >
               <div className="flex items-center gap-3">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2/80 text-accent">
@@ -61,7 +62,7 @@ export function SkillsSection() {
                 </h3>
               </div>
 
-              <ul className="mt-4 flex flex-wrap gap-2">
+              <ul className="mt-4 flex flex-wrap content-start gap-2">
                 {group.items.map((item) => (
                   <li
                     key={item}
