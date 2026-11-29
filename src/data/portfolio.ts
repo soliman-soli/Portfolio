@@ -1,0 +1,376 @@
+/**
+ * Single source of truth for all portfolio copy, metadata, and structured entries.
+ * Search for "[TODO:" in this file to fill in any remaining personal details,
+ * dates, descriptions, credential links, or asset files.
+ */
+
+export interface NavItem {
+  readonly label: string;
+  readonly href: string;
+  readonly sectionId: string;
+  readonly matchPrefix: string | null;
+}
+
+export interface BuildStep {
+  readonly step: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly description: string;
+  readonly tags: readonly string[];
+}
+
+export interface SkillGroup {
+  readonly group: string;
+  readonly icon: "ai" | "backend" | "data" | "security" | "languages";
+  readonly items: readonly string[];
+}
+
+export type JourneyEntryType = "study" | "work" | "project";
+
+export interface JourneyEntry {
+  readonly id: string;
+  readonly date: string;
+  readonly title: string;
+  readonly organization: string;
+  readonly description: string;
+  readonly tags: readonly string[];
+  readonly type: JourneyEntryType;
+}
+
+export interface CertificationItem {
+  readonly id: string;
+  readonly title: string;
+  readonly issuer: string;
+  readonly date?: string;
+  readonly credentialUrl?: string;
+  readonly credentialImage?: string;
+}
+
+export interface QuickInfoItem {
+  readonly label: string;
+  readonly value: string;
+}
+
+export interface PortfolioProject {
+  readonly slug: string;
+  readonly title: string;
+  readonly description: string;
+  readonly tags: readonly string[];
+  readonly status: "live";
+  readonly motif: "hr" | "pharmacy" | "cafe" | "study";
+}
+
+export const portfolioData = {
+  site: {
+    name: "Soliman",
+    fullName: "Soliman Ahmed",
+    positioning: "Backend & AI Automation Engineer",
+    title: "Soliman Ahmed · Backend & AI Automation Engineer",
+    description:
+      "Backend & AI Automation Engineer and Computer Engineering student in Cairo building live LLM workflows, RAG pipelines, REST APIs, and deterministic n8n automations.",
+    url: "https://www.soliman-ahmed.tech",
+    footerNote: "Built with Next.js and n8n.",
+  },
+
+  nav: [
+    { label: "Home", href: "/#home", sectionId: "home", matchPrefix: null },
+    {
+      label: "Projects",
+      href: "/#projects",
+      sectionId: "projects",
+      matchPrefix: "/projects",
+    },
+    { label: "Skills", href: "/#skills", sectionId: "skills", matchPrefix: null },
+    { label: "Journey", href: "/#journey", sectionId: "journey", matchPrefix: null },
+    {
+      label: "Certifications",
+      href: "/#certifications",
+      sectionId: "certifications",
+      matchPrefix: null,
+    },
+    { label: "About", href: "/#about", sectionId: "about", matchPrefix: null },
+    { label: "Contact", href: "/#contact", sectionId: "contact", matchPrefix: null },
+  ] as readonly NavItem[],
+
+  hero: {
+    availability: "Available for internships & backend roles",
+    location: "Cairo, Egypt",
+    eyebrow: "Backend & AI Automation Engineer",
+    headline:
+      "I design and ship AI workflows and backend systems that run real operations.",
+    warpLines:
+      "I design and ship\nAI workflows and systems\nthat run real operations.",
+    sub: "Backend & AI Automation Engineer building LLM pipelines, REST APIs, and deterministic workflow rules — every project below runs live against real n8n automations.",
+    photoSrc: "/me.jpg", // [TODO: add portrait photo at /public/me.jpg]
+    photoAlt: "Soliman Ahmed — Backend & AI Automation Engineer",
+    cvHref: "/resume.pdf", // [TODO: add CV PDF at /public/resume.pdf]
+    cvLabel: "Download CV",
+  },
+
+  howIBuild: {
+    title: "How I build",
+    principle: "LLMs reason, deterministic code enforces the rules.",
+    subtitle:
+      "Every automation follows the same four-stage contract so AI stays useful without breaking business logic.",
+    steps: [
+      {
+        step: "01",
+        title: "Intake",
+        subtitle: "Webhooks & channels",
+        description:
+          "Requests arrive from WhatsApp, Telegram, Meta DM, Gmail, or Next.js API routes with server-side authentication.",
+        tags: ["Next.js API", "Webhooks", "Channels"],
+      },
+      {
+        step: "02",
+        title: "LLM extraction",
+        subtitle: "Structured reasoning",
+        description:
+          "Gemini parses free-form text, Arabic/English messages, CVs, prescriptions, or PDFs into typed fields.",
+        tags: ["Gemini", "RAG", "JSON"],
+      },
+      {
+        step: "03",
+        title: "Rule validation",
+        subtitle: "Deterministic guardrails",
+        description:
+          "Zod schemas, TypeScript logic, and Google Sheets enforce pricing, stock, safety checks, and scoring rules.",
+        tags: ["Zod", "Google Sheets", "TypeScript"],
+      },
+      {
+        step: "04",
+        title: "Human handoff",
+        subtitle: "Actionable escalation",
+        description:
+          "Verified actions execute automatically while edge cases route with full context to a pharmacist, recruiter, or operator.",
+        tags: ["Telegram", "Gmail", "Audit trail"],
+      },
+    ] as readonly BuildStep[],
+  },
+
+  skills: {
+    title: "Skills & stack",
+    subtitle:
+      "Core technologies across AI automation, backend development, data analytics, and security.",
+    groups: [
+      {
+        group: "AI & Automation",
+        icon: "ai",
+        items: [
+          "RAG",
+          "Agentic automation",
+          "n8n",
+          "Deep learning fundamentals",
+        ],
+      },
+      {
+        group: "Backend",
+        icon: "backend",
+        items: ["PHP (CakePHP, Laravel)", "Node.js / TypeScript (learning)"],
+      },
+      {
+        group: "Data",
+        icon: "data",
+        items: ["SQL", "Python (Pandas, NumPy)"],
+      },
+      {
+        group: "Security & Systems",
+        icon: "security",
+        items: ["Penetration testing", "DevSecOps", "Linux (Red Hat)"],
+      },
+      {
+        group: "Languages",
+        icon: "languages",
+        items: ["C++", "Python", "JavaScript", "PHP"],
+      },
+    ] as readonly SkillGroup[],
+  },
+
+  journey: {
+    title: "Journey",
+    subtitle:
+      "Academic foundation, internships, security work, and production AI automation.",
+    entries: [
+      {
+        id: "must-ce",
+        date: "[TODO: year]",
+        title: "Started Computer Engineering",
+        organization: "Misr University for Science and Technology",
+        description: "Built a foundation in C++ and Python.",
+        tags: ["C++", "Python"],
+        type: "study",
+      },
+      {
+        id: "intimedev",
+        date: "Jul–Sep 2025",
+        title: "Backend Developer Intern",
+        organization: "InTimeDev",
+        description:
+          "3-month PHP backend program: built structured backends with CakePHP and responsive UIs with Bootstrap.",
+        tags: ["PHP", "CakePHP", "Bootstrap"],
+        type: "work",
+      },
+      {
+        id: "alx",
+        date: "[TODO: dates]",
+        title: "ALX Professional Foundation & Data Analytics",
+        organization: "ALX",
+        description:
+          "[TODO: 1–2 sentences on ALX Professional Foundation & Data Analytics]",
+        tags: ["SQL", "Pandas", "NumPy"],
+        type: "study",
+      },
+      {
+        id: "nti",
+        date: "Jul–Aug 2026",
+        title: "Intern",
+        organization: "National Telecommunication Institute (NTI)",
+        description: "Intensive Linux Red Hat Administration training.",
+        tags: ["Linux", "Red Hat", "SysAdmin"],
+        type: "work",
+      },
+      {
+        id: "duckurity",
+        date: "Aug 2026–Present",
+        title: "Penetration Tester",
+        organization: "Duckurity",
+        description: "[TODO: 1–2 lines]",
+        tags: ["Security", "Pentesting"],
+        type: "work",
+      },
+      {
+        id: "ai-automation",
+        date: "[TODO: 2026]",
+        title: "Moved into AI automation",
+        organization: "Independent Projects",
+        description:
+          "Built live RAG and n8n workflow projects with rule enforcement in code.",
+        tags: ["n8n", "RAG", "Gemini"],
+        type: "project",
+      },
+      {
+        id: "ieee-must",
+        date: "Nov 2026–Present",
+        title: "Web Development Committee Vice",
+        organization: "IEEE MUST SB",
+        description: "[TODO: 1–2 lines]",
+        tags: ["Leadership", "Web"],
+        type: "work",
+      },
+    ] as readonly JourneyEntry[],
+  },
+
+  certifications: {
+    title: "Certifications & training",
+    subtitle:
+      "Formal training programs across software foundations, data analytics, deep learning, and Linux administration.",
+    items: [
+      {
+        id: "alx-foundation",
+        title: "ALX Professional Foundation",
+        issuer: "ALX",
+        // [TODO: add credentialUrl and/or credentialImage]
+      },
+      {
+        id: "alx-data",
+        title: "ALX Data Analytics",
+        issuer: "ALX",
+        // [TODO: add credentialUrl and/or credentialImage]
+      },
+      {
+        id: "nvidia-dl",
+        title: "Fundamentals of Deep Learning",
+        issuer: "NVIDIA",
+        // [TODO: add credentialUrl and/or credentialImage]
+      },
+      {
+        id: "nti-redhat",
+        title: "Linux Red Hat Training",
+        issuer: "National Telecommunication Institute (NTI)",
+        // [TODO: add credentialUrl and/or credentialImage]
+      },
+    ] as readonly CertificationItem[],
+  },
+
+  about: {
+    intro:
+      "Backend & AI Automation Engineer and Computer Engineer building LLM-powered workflows, Retrieval-Augmented Generation (RAG) pipelines, and production REST APIs in Python and TypeScript. Experienced in vector databases (Qdrant), hybrid retrieval, third-party API and messaging integrations (WhatsApp, Telegram, Meta Graph API, Google Workspace), and Docker deployment. Every project on this site is connected to live automation workflows you can test end to end.",
+    quickInfo: [
+      { label: "Name", value: "Soliman Ahmed" },
+      { label: "Location", value: "Cairo, Egypt" },
+      { label: "Role", value: "Backend & AI Automation Engineer" },
+      { label: "Focus", value: "RAG systems & agentic automation" },
+    ] as readonly QuickInfoItem[],
+  },
+
+  contact: {
+    blurb:
+      "Open to Backend & AI Automation Engineer roles and internships. Email is the fastest way to reach me.",
+    email: "soliman.solim22@gmail.com",
+    github: "https://github.com/soliman-soli",
+    linkedin: "https://www.linkedin.com/in/soliman-ahmed-software",
+    resumeUrl: "/resume.pdf", // [TODO: add CV PDF at /public/resume.pdf]
+  },
+
+  projects: [
+    {
+      slug: "hr-system",
+      title: "HR Demo",
+      description:
+        "An AI-powered HR system: policy Q&A, CV coaching, screened applications and a recruiter dashboard.",
+      tags: ["n8n", "Gemini", "Next.js", "TypeScript", "Google Sheets"],
+      status: "live",
+      motif: "hr",
+    },
+    {
+      slug: "pharmacy-system",
+      title: "Dawaa Pharmacy",
+      description:
+        "WhatsApp pharmacy ordering: AI reads requests and prescriptions, auto-reserves safe orders, and routes the rest to a pharmacist on Telegram.",
+      tags: [
+        "n8n",
+        "Gemini",
+        "Next.js",
+        "TypeScript",
+        "Google Sheets",
+        "WhatsApp",
+        "Telegram",
+      ],
+      status: "live",
+      motif: "pharmacy",
+    },
+    {
+      slug: "fenjan-cafe",
+      title: "Fenjan Café · Order by DM",
+      description:
+        "Coffee-shop DM ordering bot: Gemini reads Arabic, English, or Franco requests while Google Sheets enforces menu, prices, hours, and kitchen status.",
+      tags: [
+        "n8n",
+        "Gemini",
+        "Meta Graph API",
+        "Next.js",
+        "TypeScript",
+        "Google Sheets",
+        "Telegram",
+      ],
+      status: "live",
+      motif: "cafe",
+    },
+    {
+      slug: "mozakra",
+      title: "Mozakra · AI Study Coach",
+      description:
+        "Paste a lecture or upload a PDF: Gemini writes the quiz, code validates every question, and spaced repetition decides when each one comes back.",
+      tags: [
+        "n8n",
+        "Gemini",
+        "Google Sheets",
+        "Google Drive",
+        "Gmail",
+        "Google Docs",
+      ],
+      status: "live",
+      motif: "study",
+    },
+  ] as readonly PortfolioProject[],
+} as const;

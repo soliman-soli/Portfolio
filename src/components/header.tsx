@@ -5,37 +5,37 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { siteConfig } from "@/site.config";
+import { portfolioData } from "@/data/portfolio";
 import { EDITORIAL_EASE } from "@/components/motion-primitives";
 
-const navLinks = [
-  { label: "Projects", href: "/#projects", sectionId: "projects", matchPrefix: "/projects" },
-  { label: "About", href: "/#about", sectionId: "about", matchPrefix: null },
-  { label: "Contact", href: "/#contact", sectionId: "contact", matchPrefix: null },
-] as const;
+const navLinks = portfolioData.nav;
 
 export function Header() {
   const pathname = usePathname();
   const reduced = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
-  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [activeSection, setActiveSection] = useState<string | null>("home");
 
-  // Deterministic scroll-spy for active homepage section (never gets stuck)
+  // Deterministic scroll-spy across all homepage sections
   useEffect(() => {
     if (pathname !== "/") return undefined;
-    const ids = ["projects", "about", "contact"] as const;
+    const ids = navLinks.map((l) => l.sectionId);
     let rafId = 0;
 
     const updateActive = () => {
       rafId = 0;
       const doc = document.documentElement;
+      if (window.scrollY < 80) {
+        setActiveSection("home");
+        return;
+      }
       if (window.scrollY + window.innerHeight >= doc.scrollHeight - 24) {
         setActiveSection("contact");
         return;
       }
       const triggerY = Math.min(window.innerHeight * 0.35, 280);
-      let current: string | null = null;
+      let current: string = "home";
       for (const id of ids) {
         const el = document.getElementById(id);
         if (!el) continue;
@@ -72,7 +72,18 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const hasResume = Boolean(siteConfig.contact.resumeUrl);
+  const scrollToSection = (sectionId: string) => {
+    setActiveSection(sectionId);
+    const behavior: ScrollBehavior = reduced ? "auto" : "smooth";
+    if (sectionId === "home") {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior, block: "start" });
+    }
+  };
 
   return (
     <>
@@ -81,8 +92,14 @@ export function Header() {
           {/* Brand logo mark (S/) */}
           <Link
             href="/"
-            aria-label={`${siteConfig.name} — Home`}
-            className="group inline-flex items-center transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105"
+            aria-label={`${portfolioData.site.fullName} — Home`}
+            onClick={(e) => {
+              if (pathname === "/") {
+                e.preventDefault();
+                scrollToSection("home");
+              }
+            }}
+            className="group inline-flex shrink-0 items-center transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105"
           >
             <svg
               viewBox="0 0 64 64"
@@ -107,7 +124,7 @@ export function Header() {
 
           {/* Desktop nav links with sliding active/hover indicator */}
           <nav
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-0.5 md:flex lg:gap-1"
             aria-label="Main"
             onMouseLeave={() => setHovered(null)}
           >
@@ -124,18 +141,21 @@ export function Header() {
                 <Link
                   key={l.href}
                   href={l.href}
+                  aria-current={isActive ? "location" : undefined}
                   onMouseEnter={() => setHovered(l.href)}
-                  onClick={() => {
+                  onClick={(e) => {
                     setHovered(null);
                     if (pathname === "/") {
-                      setActiveSection(l.sectionId);
-                      const el = document.getElementById(l.sectionId);
-                      if (el) {
-                        el.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }
+                      e.preventDefault();
+                      window.history.replaceState(
+                        null,
+                        "",
+                        l.sectionId === "home" ? "/" : `#${l.sectionId}`
+                      );
+                      scrollToSection(l.sectionId);
                     }
                   }}
-                  className="relative px-3.5 py-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:text-text"
+                  className="relative whitespace-nowrap px-2.5 py-1.5 text-[13px] font-medium text-muted transition-colors duration-200 hover:text-text lg:px-3 lg:text-sm"
                 >
                   {showIndicator ? (
                     <m.span
@@ -150,17 +170,6 @@ export function Header() {
                 </Link>
               );
             })}
-            {hasResume ? (
-              <a
-                href={siteConfig.contact.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:text-text"
-              >
-                Resume
-                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
-              </a>
-            ) : null}
           </nav>
 
           {/* Mobile menu pill trigger */}
@@ -173,7 +182,10 @@ export function Header() {
             aria-controls="mobile-nav-overlay"
           >
             <span>{open ? "Close" : "Menu"}</span>
-            <span className="relative flex h-3 w-3.5 flex-col items-center justify-center" aria-hidden>
+            <span
+              className="relative flex h-3 w-3.5 flex-col items-center justify-center"
+              aria-hidden
+            >
               <span
                 className={`block h-[1.5px] w-3.5 bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   open ? "translate-y-[0.75px] rotate-45" : "-translate-y-1"
@@ -195,11 +207,17 @@ export function Header() {
           <m.div
             id="mobile-nav-overlay"
             data-lenis-prevent
-            initial={reduced ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            animate={reduced ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            initial={
+              reduced ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }
+            }
+            animate={
+              reduced ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0 0 0% 0)" }
+            }
+            exit={
+              reduced ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }
+            }
             transition={{ duration: reduced ? 0.2 : 0.45, ease: EDITORIAL_EASE }}
-            className="fixed inset-x-0 bottom-0 top-14 z-[65] flex flex-col justify-between bg-bg/98 px-6 py-10 backdrop-blur-xl md:hidden"
+            className="fixed inset-x-0 bottom-0 top-14 z-[65] flex flex-col justify-between overflow-y-auto bg-bg/98 px-6 py-8 backdrop-blur-xl md:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
@@ -213,48 +231,41 @@ export function Header() {
                     animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
                     transition={{
                       duration: 0.35,
-                      delay: reduced ? 0 : 0.08 + idx * 0.06,
+                      delay: reduced ? 0 : 0.05 + idx * 0.04,
                       ease: EDITORIAL_EASE,
                     }}
                   >
                     <Link
                       href={l.href}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center justify-between py-5 text-2xl font-medium tracking-tight text-text transition-colors duration-200 hover:text-accent"
+                      onClick={(e) => {
+                        setOpen(false);
+                        if (pathname === "/") {
+                          e.preventDefault();
+                          window.history.replaceState(
+                            null,
+                            "",
+                            l.sectionId === "home" ? "/" : `#${l.sectionId}`
+                          );
+                          scrollToSection(l.sectionId);
+                        }
+                      }}
+                      className="flex items-center justify-between py-4 text-xl font-medium tracking-tight text-text transition-colors duration-200 hover:text-accent"
                     >
                       <span>{l.label}</span>
-                      <ArrowUpRight className="h-5 w-5 text-muted" strokeWidth={1.5} aria-hidden />
+                      <ArrowUpRight
+                        className="h-5 w-5 text-muted"
+                        strokeWidth={1.5}
+                        aria-hidden
+                      />
                     </Link>
                   </m.li>
                 ))}
-                {hasResume ? (
-                  <m.li
-                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
-                    animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.35,
-                      delay: reduced ? 0 : 0.08 + navLinks.length * 0.06,
-                      ease: EDITORIAL_EASE,
-                    }}
-                  >
-                    <a
-                      href={siteConfig.contact.resumeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setOpen(false)}
-                      className="flex items-center justify-between py-5 text-2xl font-medium tracking-tight text-text transition-colors duration-200 hover:text-accent"
-                    >
-                      <span>Resume</span>
-                      <ArrowUpRight className="h-5 w-5 text-muted" strokeWidth={1.5} aria-hidden />
-                    </a>
-                  </m.li>
-                ) : null}
               </ul>
             </nav>
 
-            <div>
+            <div className="pt-6">
               <p className="font-mono text-xs text-muted">
-                {siteConfig.contact.email}
+                {portfolioData.contact.email}
               </p>
             </div>
           </m.div>

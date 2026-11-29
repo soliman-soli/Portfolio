@@ -1,128 +1,184 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileText, Mail, Send } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Download,
+  FileText,
+  Mail,
+  MapPin,
+  Send,
+} from "lucide-react";
 import { AnimatedContent } from "@/components/animated-content";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
+import { CertificationsSection } from "@/components/certifications-section";
 import { CopyEmailButton } from "@/components/copy-email-button";
+import { HeroPortrait } from "@/components/hero-portrait";
 import { HeroPrismBg } from "@/components/hero-prism-bg";
+import { HowIBuildSection } from "@/components/how-i-build-section";
+import { JourneySection } from "@/components/journey-section";
 import { ProjectsShowcase } from "@/components/projects-showcase";
 import { ProjectsSideRaysBg } from "@/components/projects-side-rays-bg";
-import { SkillsLogoLoop } from "@/components/skills-logo-loop";
+import { SkillsSection } from "@/components/skills-section";
 import { TelemetryBand } from "@/components/telemetry-band";
 import { WarpText } from "@/components/warp-text";
 import { buttonVariants } from "@/components/ui/button";
+import { portfolioData } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
-import { siteConfig } from "@/site.config";
 
 export default function HomePage() {
-  const { hero, about, contact, projects } = siteConfig;
+  const { site, hero, about, contact, projects } = portfolioData;
   const hasResume = Boolean(contact.resumeUrl);
 
   return (
     <>
-      {/* Full-bleed WebGL2 Prism Canvas — Hero only (flat dark surface below) */}
-      <div className="relative isolate overflow-hidden border-b border-border/80">
+      {/* 1. HERO — Full-bleed WebGL2 Prism Canvas */}
+      <div
+        id="home"
+        className="relative isolate overflow-hidden border-b border-border/80"
+      >
         <HeroPrismBg />
 
         <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
-          {/* Hero — Orchestrated mount sequence with WarpText + AnimatedContent */}
           <section
-            className="pb-16 pt-16 sm:pt-24 lg:pb-24 lg:pt-28"
+            className="pb-16 pt-14 sm:pt-20 lg:pb-24 lg:pt-24"
             aria-labelledby="hero-title"
           >
-            <div className="max-w-3xl">
-              <AnimatedContent
-                trigger="mount"
-                distance={20}
-                duration={0.65}
-                ease="power3.out"
-                delay={0.04}
-              >
-                <p className="mb-3 font-heading text-2xl font-bold tracking-[-0.03em] text-text sm:text-3xl">
-                  Soliman<span className="text-accent">.</span>
-                </p>
-              </AnimatedContent>
-              <h1 id="hero-title" className="sr-only">
-                {hero.headline}
-              </h1>
-              <WarpText
-                text={
-                  "I design and ship\nAI workflows and systems\nthat run real operations."
-                }
-                align="left"
-                warpStrength={0.07}
-                warpScale={1.7}
-                speed={0.5}
-                lens="bulge"
-                pointerInfluence={0.42}
-                pointerStrength={0.36}
-                refraction={0.018}
-                chromatic={0.32}
-                idleDrift={0.18}
-                ripple
-                clickRipple
-                intro
-                color={null}
-                fontSize="clamp(2.25rem, 5vw, 3.85rem)"
-                fontWeight={700}
-                letterSpacing="-0.04em"
-                lineHeight={1.06}
-                className="h-[200px] text-text sm:h-[235px] lg:h-[265px]"
-              />
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-12">
+              <div className="min-w-0">
+                <AnimatedContent
+                  trigger="mount"
+                  distance={20}
+                  duration={0.65}
+                  ease="power3.out"
+                  delay={0.04}
+                >
+                  <div className="mb-5 flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 font-mono text-xs font-medium text-accent">
+                      <span
+                        className="animate-live-pulse h-1.5 w-1.5 rounded-full bg-accent"
+                        aria-hidden
+                      />
+                      {hero.availability}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
+                      <MapPin
+                        className="h-3.5 w-3.5 text-accent/80"
+                        strokeWidth={1.6}
+                        aria-hidden
+                      />
+                      {hero.location}
+                    </span>
+                  </div>
 
-              <AnimatedContent
-                trigger="mount"
-                distance={36}
-                duration={0.8}
-                ease="power3.out"
-                delay={0.18}
-                stagger={0.09}
-              >
-                <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-muted sm:text-[17px]">
-                  {hero.sub}
-                </p>
+                  <p className="mb-3 font-heading text-2xl font-bold tracking-[-0.03em] text-text sm:text-3xl">
+                    {site.name}
+                    <span className="text-accent">.</span>
+                  </p>
+                </AnimatedContent>
 
-                <div className="mt-9 flex flex-wrap items-center gap-3">
-                  <Link
-                    href="#projects"
-                    className={cn(
-                      buttonVariants({ size: "lg" }),
-                      "px-6 font-semibold"
-                    )}
-                  >
-                    Explore live systems
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-                  </Link>
-                  <Link
-                    href="#contact"
-                    className={cn(
-                      buttonVariants({ variant: "outline", size: "lg" }),
-                      "bg-surface/75 px-6 backdrop-blur-sm"
-                    )}
-                  >
-                    Contact
-                  </Link>
-                  {hasResume ? (
+                <h1 id="hero-title" className="sr-only">
+                  {hero.headline}
+                </h1>
+                <WarpText
+                  text={hero.warpLines}
+                  align="left"
+                  warpStrength={0.07}
+                  warpScale={1.7}
+                  speed={0.5}
+                  lens="bulge"
+                  pointerInfluence={0.42}
+                  pointerStrength={0.36}
+                  refraction={0.018}
+                  chromatic={0.32}
+                  idleDrift={0.18}
+                  ripple
+                  clickRipple
+                  intro
+                  color={null}
+                  fontSize="clamp(2.15rem, 4.6vw, 3.65rem)"
+                  fontWeight={700}
+                  letterSpacing="-0.04em"
+                  lineHeight={1.06}
+                  className="h-[190px] text-text sm:h-[225px] lg:h-[250px]"
+                />
+
+                <AnimatedContent
+                  trigger="mount"
+                  distance={36}
+                  duration={0.8}
+                  ease="power3.out"
+                  delay={0.18}
+                  stagger={0.09}
+                >
+                  <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-muted sm:text-[17px]">
+                    {hero.sub}
+                  </p>
+
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <Link
+                      href="#projects"
+                      className={cn(
+                        buttonVariants({ size: "lg" }),
+                        "px-6 font-semibold"
+                      )}
+                    >
+                      Explore live systems
+                      <ArrowRight
+                        className="h-4 w-4"
+                        strokeWidth={1.5}
+                        aria-hidden
+                      />
+                    </Link>
                     <a
-                      href={contact.resumeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={hero.cvHref}
+                      download
+                      className={cn(
+                        buttonVariants({ variant: "outline", size: "lg" }),
+                        "bg-surface/75 px-5 backdrop-blur-sm"
+                      )}
+                    >
+                      <Download
+                        className="h-4 w-4"
+                        strokeWidth={1.6}
+                        aria-hidden
+                      />
+                      {hero.cvLabel}
+                    </a>
+                    <Link
+                      href="#contact"
                       className={buttonVariants({ variant: "ghost", size: "lg" })}
                     >
-                      <FileText className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-                      Resume
-                    </a>
-                  ) : null}
-                </div>
+                      Contact
+                    </Link>
+                  </div>
+                </AnimatedContent>
+              </div>
+
+              {/* Hero portrait slot (/public/me.jpg with clean fallback) */}
+              <AnimatedContent
+                trigger="mount"
+                distance={28}
+                duration={0.8}
+                ease="power3.out"
+                delay={0.14}
+                className="mx-auto w-full max-w-[260px] lg:mx-0 lg:max-w-none"
+              >
+                <HeroPortrait
+                  src={hero.photoSrc}
+                  alt={hero.photoAlt}
+                  name={site.fullName}
+                  location={hero.location}
+                />
               </AnimatedContent>
             </div>
           </section>
         </div>
       </div>
 
-      {/* Unified 3-Column Proof & Principles Band on flat dark surface */}
+      {/* 2. STAT CARDS — Unified 3-Column Proof & Principles Band */}
       <TelemetryBand />
 
-      {/* Projects — Full-bleed SideRays backdrop behind the project cards */}
+      {/* 3. PROJECTS — Full-bleed SideRays backdrop behind the project cards */}
       <div className="relative isolate overflow-hidden">
         <ProjectsSideRaysBg />
 
@@ -158,7 +214,19 @@ export default function HomePage() {
 
       {/* Main Content Container */}
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
-        {/* About & Capabilities Matrix */}
+        {/* 4. HOW I BUILD */}
+        <HowIBuildSection />
+
+        {/* 5. SKILLS */}
+        <SkillsSection />
+
+        {/* 6. JOURNEY */}
+        <JourneySection />
+
+        {/* 7. CERTIFICATIONS & TRAINING */}
+        <CertificationsSection />
+
+        {/* 8. ABOUT (+ Quick Info) */}
         <section
           id="about"
           className="grid grid-cols-1 gap-y-8 border-t border-border py-20 md:grid-cols-12 md:gap-8 md:py-28"
@@ -176,7 +244,7 @@ export default function HomePage() {
               id="about-title"
               className="text-2xl font-semibold tracking-[-0.028em] sm:text-3xl"
             >
-              About &amp; capabilities
+              About
             </h2>
             <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-muted">
               Focused on reliable AI workflows where LLMs handle reasoning and
@@ -195,22 +263,25 @@ export default function HomePage() {
                 {about.intro}
               </p>
             </AnimatedContent>
-            <SkillsLogoLoop />
+
             <AnimatedContent
-              distance={44}
+              distance={40}
               duration={0.75}
               ease="power3.out"
-              stagger={0.07}
+              stagger={0.06}
               threshold={0.1}
-              className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2"
+              className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2"
             >
-              {about.skills.map((s) => (
-                <div key={s.group} className="border-t border-border pt-4">
-                  <p className="font-mono text-xs font-medium text-text">
-                    {s.group}
+              {about.quickInfo.map((item) => (
+                <div
+                  key={item.label}
+                  className="surface-card bg-surface/85 px-4 py-3.5 backdrop-blur-md"
+                >
+                  <p className="font-mono text-[11px] text-muted">
+                    {item.label}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {s.items.join(" · ")}
+                  <p className="mt-1 text-sm font-medium text-text">
+                    {item.value}
                   </p>
                 </div>
               ))}
@@ -218,7 +289,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Contact Rail */}
+        {/* 9. CONTACT */}
         <section
           id="contact"
           className="grid grid-cols-1 gap-y-8 border-t border-border py-20 md:grid-cols-12 md:gap-8 md:py-28"
@@ -304,7 +375,7 @@ export default function HomePage() {
                 <ContactRow
                   icon={<FileText className="h-4 w-4" strokeWidth={1.5} />}
                   label="Resume"
-                  value="View PDF resume"
+                  value="Download CV (PDF)"
                   href={contact.resumeUrl}
                   external
                 />
