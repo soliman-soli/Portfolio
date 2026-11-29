@@ -19,23 +19,16 @@ export function HowIBuildSection() {
         ease="power3.out"
         stagger={0.08}
         threshold={0.1}
-        className="mb-12 flex flex-col justify-between gap-4 lg:flex-row lg:items-end"
+        className="mb-12 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"
       >
-        <div>
-          <h2
-            id="how-i-build-title"
-            className="text-2xl font-semibold tracking-[-0.028em] sm:text-3xl lg:text-[2.15rem]"
-          >
-            {howIBuild.title}
-          </h2>
-          <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-muted">
-            {howIBuild.subtitle}
-          </p>
-        </div>
-
-        <p className="inline-flex w-fit items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3.5 py-1.5 font-mono text-xs font-medium text-accent">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-          {howIBuild.principle}
+        <h2
+          id="how-i-build-title"
+          className="text-2xl font-semibold tracking-[-0.028em] sm:text-3xl lg:text-[2.15rem]"
+        >
+          {howIBuild.title}
+        </h2>
+        <p className="max-w-[54ch] text-sm leading-relaxed text-muted">
+          {howIBuild.subtitle}
         </p>
       </AnimatedContent>
 

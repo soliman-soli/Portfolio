@@ -10,9 +10,7 @@ import {
 } from "lucide-react";
 import { AnimatedContent } from "@/components/animated-content";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
-import { CertificationsSection } from "@/components/certifications-section";
 import { CopyEmailButton } from "@/components/copy-email-button";
-import { HeroPortrait } from "@/components/hero-portrait";
 import { HeroPrismBg } from "@/components/hero-prism-bg";
 import { HowIBuildSection } from "@/components/how-i-build-section";
 import { JourneySection } from "@/components/journey-section";
@@ -40,135 +38,108 @@ export default function HomePage() {
 
         <div className="mx-auto max-w-[1120px] px-4 sm:px-6">
           <section
-            className="pb-16 pt-14 sm:pt-20 lg:pb-24 lg:pt-24"
+            className="pb-16 pt-16 sm:pt-24 lg:pb-24 lg:pt-28"
             aria-labelledby="hero-title"
           >
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_270px] lg:gap-12">
-              <div className="min-w-0">
-                <AnimatedContent
-                  trigger="mount"
-                  distance={20}
-                  duration={0.65}
-                  ease="power3.out"
-                  delay={0.04}
-                >
-                  <div className="mb-5 flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 font-mono text-xs font-medium text-accent">
-                      <span
-                        className="animate-live-pulse h-1.5 w-1.5 rounded-full bg-accent"
-                        aria-hidden
-                      />
-                      {hero.availability}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
-                      <MapPin
-                        className="h-3.5 w-3.5 text-accent/80"
-                        strokeWidth={1.6}
-                        aria-hidden
-                      />
-                      {hero.location}
-                    </span>
-                  </div>
-
-                  <p className="mb-3 font-heading text-2xl font-bold tracking-[-0.03em] text-text sm:text-3xl">
+            <div className="max-w-3xl">
+              <AnimatedContent
+                trigger="mount"
+                distance={20}
+                duration={0.65}
+                ease="power3.out"
+                delay={0.04}
+              >
+                <div className="mb-3 flex flex-wrap items-center gap-3">
+                  <p className="font-heading text-2xl font-bold tracking-[-0.03em] text-text sm:text-3xl">
                     {site.name}
                     <span className="text-accent">.</span>
                   </p>
-                </AnimatedContent>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted">
+                    <MapPin
+                      className="h-3.5 w-3.5 text-accent/80"
+                      strokeWidth={1.6}
+                      aria-hidden
+                    />
+                    {hero.location}
+                  </span>
+                </div>
+              </AnimatedContent>
 
-                <h1 id="hero-title" className="sr-only">
-                  {hero.headline}
-                </h1>
-                <WarpText
-                  text={hero.warpLines}
-                  align="left"
-                  warpStrength={0.07}
-                  warpScale={1.7}
-                  speed={0.5}
-                  lens="bulge"
-                  pointerInfluence={0.42}
-                  pointerStrength={0.36}
-                  refraction={0.018}
-                  chromatic={0.32}
-                  idleDrift={0.18}
-                  ripple
-                  clickRipple
-                  intro
-                  color={null}
-                  fontSize="clamp(2.15rem, 4.6vw, 3.65rem)"
-                  fontWeight={700}
-                  letterSpacing="-0.04em"
-                  lineHeight={1.06}
-                  className="h-[190px] text-text sm:h-[225px] lg:h-[250px]"
-                />
+              <h1 id="hero-title" className="sr-only">
+                {hero.headline}
+              </h1>
+              <WarpText
+                text={hero.warpLines}
+                align="left"
+                warpStrength={0.07}
+                warpScale={1.7}
+                speed={0.5}
+                lens="bulge"
+                pointerInfluence={0.42}
+                pointerStrength={0.36}
+                refraction={0.018}
+                chromatic={0.32}
+                idleDrift={0.18}
+                ripple
+                clickRipple
+                intro
+                color={null}
+                fontSize="clamp(2.25rem, 5vw, 3.85rem)"
+                fontWeight={700}
+                letterSpacing="-0.04em"
+                lineHeight={1.06}
+                className="h-[200px] text-text sm:h-[235px] lg:h-[265px]"
+              />
 
-                <AnimatedContent
-                  trigger="mount"
-                  distance={36}
-                  duration={0.8}
-                  ease="power3.out"
-                  delay={0.18}
-                  stagger={0.09}
-                >
-                  <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-muted sm:text-[17px]">
-                    {hero.sub}
-                  </p>
-
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <Link
-                      href="#projects"
-                      className={cn(
-                        buttonVariants({ size: "lg" }),
-                        "px-6 font-semibold"
-                      )}
-                    >
-                      Explore live systems
-                      <ArrowRight
-                        className="h-4 w-4"
-                        strokeWidth={1.5}
-                        aria-hidden
-                      />
-                    </Link>
-                    <a
-                      href={hero.cvHref}
-                      download
-                      className={cn(
-                        buttonVariants({ variant: "outline", size: "lg" }),
-                        "bg-surface/75 px-5 backdrop-blur-sm"
-                      )}
-                    >
-                      <Download
-                        className="h-4 w-4"
-                        strokeWidth={1.6}
-                        aria-hidden
-                      />
-                      {hero.cvLabel}
-                    </a>
-                    <Link
-                      href="#contact"
-                      className={buttonVariants({ variant: "ghost", size: "lg" })}
-                    >
-                      Contact
-                    </Link>
-                  </div>
-                </AnimatedContent>
-              </div>
-
-              {/* Hero portrait slot (/public/me.jpg with clean fallback) */}
               <AnimatedContent
                 trigger="mount"
-                distance={28}
+                distance={36}
                 duration={0.8}
                 ease="power3.out"
-                delay={0.14}
-                className="mx-auto w-full max-w-[260px] lg:mx-0 lg:max-w-none"
+                delay={0.18}
+                stagger={0.09}
               >
-                <HeroPortrait
-                  src={hero.photoSrc}
-                  alt={hero.photoAlt}
-                  name={site.fullName}
-                  location={hero.location}
-                />
+                <p className="mt-6 max-w-[60ch] text-base leading-relaxed text-muted sm:text-[17px]">
+                  {hero.sub}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="#projects"
+                    className={cn(
+                      buttonVariants({ size: "lg" }),
+                      "px-6 font-semibold"
+                    )}
+                  >
+                    Explore live systems
+                    <ArrowRight
+                      className="h-4 w-4"
+                      strokeWidth={1.5}
+                      aria-hidden
+                    />
+                  </Link>
+                  <a
+                    href={hero.cvHref}
+                    download
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "lg" }),
+                      "bg-surface/75 px-5 backdrop-blur-sm"
+                    )}
+                  >
+                    <Download
+                      className="h-4 w-4"
+                      strokeWidth={1.6}
+                      aria-hidden
+                    />
+                    {hero.cvLabel}
+                  </a>
+                  <Link
+                    href="#contact"
+                    className={buttonVariants({ variant: "ghost", size: "lg" })}
+                  >
+                    Contact
+                  </Link>
+                </div>
               </AnimatedContent>
             </div>
           </section>
@@ -223,10 +194,7 @@ export default function HomePage() {
         {/* 6. JOURNEY */}
         <JourneySection />
 
-        {/* 7. CERTIFICATIONS & TRAINING */}
-        <CertificationsSection />
-
-        {/* 8. ABOUT (+ Quick Info) */}
+        {/* 7. ABOUT (+ Quick Info) */}
         <section
           id="about"
           className="grid grid-cols-1 gap-y-8 border-t border-border py-20 md:grid-cols-12 md:gap-8 md:py-28"

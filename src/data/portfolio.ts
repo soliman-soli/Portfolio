@@ -82,12 +82,6 @@ export const portfolioData = {
     },
     { label: "Skills", href: "/#skills", sectionId: "skills", matchPrefix: null },
     { label: "Journey", href: "/#journey", sectionId: "journey", matchPrefix: null },
-    {
-      label: "Certifications",
-      href: "/#certifications",
-      sectionId: "certifications",
-      matchPrefix: null,
-    },
     { label: "About", href: "/#about", sectionId: "about", matchPrefix: null },
     { label: "Contact", href: "/#contact", sectionId: "contact", matchPrefix: null },
   ] as readonly NavItem[],
@@ -209,16 +203,6 @@ export const portfolioData = {
           "3-month PHP backend program: built structured backends with CakePHP and responsive UIs with Bootstrap.",
         tags: ["PHP", "CakePHP", "Bootstrap"],
         type: "work",
-      },
-      {
-        id: "alx",
-        date: "[TODO: dates]",
-        title: "ALX Professional Foundation & Data Analytics",
-        organization: "ALX",
-        description:
-          "[TODO: 1–2 sentences on ALX Professional Foundation & Data Analytics]",
-        tags: ["SQL", "Pandas", "NumPy"],
-        type: "study",
       },
       {
         id: "nti",
