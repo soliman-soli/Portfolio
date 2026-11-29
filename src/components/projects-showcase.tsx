@@ -51,11 +51,9 @@ function SpotlightCard({
         aria-hidden="true"
       />
 
-      {/* Visual top preview area — scales gently and slows down on hover */}
-      <div className="relative aspect-[20/9] overflow-hidden border-b border-border/90 bg-surface-2/60">
-        <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
-          <ProjectThumb motif={project.motif} />
-        </div>
+      {/* Visual top preview area — device frame animates on hover inside ProjectThumb */}
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-border/90 bg-surface-2/60">
+        <ProjectThumb motif={project.motif} />
       </div>
 
       {/* Card body */}
