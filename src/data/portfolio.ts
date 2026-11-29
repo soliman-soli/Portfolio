@@ -13,6 +13,7 @@ export interface NavItem {
 
 export interface BuildStep {
   readonly step: string;
+  readonly icon: "intake" | "extraction" | "validation" | "handoff";
   readonly title: string;
   readonly subtitle: string;
   readonly description: string;
@@ -103,41 +104,46 @@ export const portfolioData = {
 
   howIBuild: {
     title: "How I build",
-    principle: "LLMs reason, deterministic code enforces the rules.",
     subtitle:
-      "Every automation follows the same four-stage contract so AI stays useful without breaking business logic.",
+      "Every automation runs through four stages: AI handles the messy input, deterministic code makes the decisions, and a human stays in the loop for anything uncertain.",
+    outcome:
+      "Outcome: fewer manual steps, no silent AI errors, and every decision traceable.",
     steps: [
       {
         step: "01",
+        icon: "intake",
         title: "Intake",
-        subtitle: "Webhooks & channels",
+        subtitle: "Multi-channel ingestion",
         description:
-          "Requests arrive from WhatsApp, Telegram, Meta DM, Gmail, or Next.js API routes with server-side authentication.",
-        tags: ["Next.js API", "Webhooks", "Channels"],
+          "Requests arrive from WhatsApp, Telegram, Meta DM, Gmail, or API routes. Each one is authenticated, normalized into a single format, and de-duplicated before anything runs.",
+        tags: ["Next.js API", "Webhooks", "Auth", "Idempotency"],
       },
       {
         step: "02",
-        title: "LLM extraction",
-        subtitle: "Structured reasoning",
+        icon: "extraction",
+        title: "Extraction",
+        subtitle: "Structured AI output",
         description:
-          "Gemini parses free-form text, Arabic/English messages, CVs, prescriptions, or PDFs into typed fields.",
-        tags: ["Gemini", "RAG", "JSON"],
+          "Gemini turns messy Arabic/English text, CVs, prescriptions, and PDFs into typed, schema-bound data. Each field carries a confidence signal, and RAG grounds answers in the client's own documents.",
+        tags: ["Gemini", "RAG", "Structured Output", "Bilingual AR/EN"],
       },
       {
         step: "03",
-        title: "Rule validation",
+        icon: "validation",
+        title: "Validation",
         subtitle: "Deterministic guardrails",
         description:
-          "Zod schemas, TypeScript logic, and Google Sheets enforce pricing, stock, safety checks, and scoring rules.",
-        tags: ["Zod", "Google Sheets", "TypeScript"],
+          "Business rules run in code, not in the prompt: pricing, stock, safety checks, and scoring. Anything that fails a schema or falls below the confidence threshold never executes.",
+        tags: ["Zod", "TypeScript", "Google Sheets", "Business Rules"],
       },
       {
         step: "04",
-        title: "Human handoff",
-        subtitle: "Actionable escalation",
+        icon: "handoff",
+        title: "Handoff",
+        subtitle: "Human-in-the-loop",
         description:
-          "Verified actions execute automatically while edge cases route with full context to a pharmacist, recruiter, or operator.",
-        tags: ["Telegram", "Gmail", "Audit trail"],
+          "Verified actions run automatically. Edge cases go to the right person (pharmacist, recruiter, operator) with the full context and a reason for escalation, so nobody starts from scratch.",
+        tags: ["Telegram", "Gmail", "Audit Trail", "Escalation"],
       },
     ] as readonly BuildStep[],
   },
