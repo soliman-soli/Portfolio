@@ -223,7 +223,7 @@ export const portfolioData = {
     entries: [
       {
         id: "must-ce",
-        date: "[TODO: year]",
+        date: "2023–Present",
         title: "Started Computer Engineering",
         organization: "Misr University for Science and Technology",
         description: "Built a foundation in C++ and Python.",
@@ -241,6 +241,16 @@ export const portfolioData = {
         type: "work",
       },
       {
+        id: "ai-automation",
+        date: "May 2026–Present",
+        title: "Moved into AI automation",
+        organization: "Independent Projects",
+        description:
+          "Built live RAG and n8n workflow projects with rule enforcement in code.",
+        tags: ["n8n", "RAG", "Gemini"],
+        type: "project",
+      },
+      {
         id: "nti",
         date: "Jul–Aug 2026",
         title: "Intern",
@@ -251,30 +261,22 @@ export const portfolioData = {
       },
       {
         id: "duckurity",
-        date: "Aug 2026–Present",
+        date: "Sep–Dec 2026",
         title: "Penetration Tester",
         organization: "Duckurity",
-        description: "[TODO: 1–2 lines]",
-        tags: ["Security", "Pentesting"],
-        type: "work",
-      },
-      {
-        id: "ai-automation",
-        date: "[TODO: 2026]",
-        title: "Moved into AI automation",
-        organization: "Independent Projects",
         description:
-          "Built live RAG and n8n workflow projects with rule enforcement in code.",
-        tags: ["n8n", "RAG", "Gemini"],
-        type: "project",
+          "Security-focused role covering vulnerability assessment and secure-by-design thinking, alongside hands-on training in systems design and entrepreneurship.",
+        tags: ["Security", "Pentesting", "Systems Design", "Entrepreneurship"],
+        type: "work",
       },
       {
         id: "ieee-must",
         date: "Nov 2026–Present",
         title: "Web Development Committee Vice",
         organization: "IEEE MUST SB",
-        description: "[TODO: 1–2 lines]",
-        tags: ["Leadership", "Web"],
+        description:
+          "Backend development instructor: teaching students how backends work and preparing them for real-world development workflows.",
+        tags: ["Leadership", "Web", "Teaching"],
         type: "work",
       },
     ] as readonly JourneyEntry[],
