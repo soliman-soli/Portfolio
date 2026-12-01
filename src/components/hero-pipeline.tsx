@@ -19,7 +19,7 @@ const STAGES: readonly PipelineStage[] = [
     step: "01",
     label: "Trigger",
     role: "Inbound channel or webhook",
-    project: "Dawaa Pharmacy · Fenjan Café",
+    project: "Pharmacy Order Automation · Café Ordering Bot",
     example:
       "WhatsApp prescription photo, Instagram DM in Arabic/Franco, or a lecture PDF arrives via webhook.",
   },
@@ -37,7 +37,7 @@ const STAGES: readonly PipelineStage[] = [
     step: "03",
     label: "Validator",
     role: "Deterministic code & sheet rules",
-    project: "Mozakra · HR Demo",
+    project: "AI Study Coach · HR Demo",
     example:
       "Code enforces menu prices, Rx safety, CV score thresholds, and quiz answer integrity before any action.",
   },

@@ -118,7 +118,7 @@ describe("Dawaa Pharmacy Workflow Engine", () => {
   it("handles greetings cleanly and reset restores seed stock", () => {
     const hi = processPharmacyMessage({ text: "Hi" });
     expect(hi.request_id).toBeNull();
-    expect(hi.reply).toContain("Welcome to Dawaa Pharmacy");
+    expect(hi.reply).toContain("Welcome to Pharmacy Order Automation");
 
     processPharmacyMessage({ text: "Panadol 500 x2" });
     expect(getPharmacyState().catalog.find((c) => c.id === "P101")?.stock).toBe(16);

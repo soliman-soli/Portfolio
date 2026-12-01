@@ -10,7 +10,7 @@ import { buildProjectMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildProjectMetadata({
   slug: "mozakra",
-  title: "Mozakra · AI Study Coach",
+  title: "AI Study Coach",
   description:
     "Paste a lecture or upload a PDF: Gemini writes the quiz, code validates every question, and spaced repetition decides when each one comes back.",
 });
@@ -73,7 +73,7 @@ const SHEET_TABS = [
 const WORKFLOWS = [
   {
     name: "Error handler",
-    body: "Shared error workflow attached to every Mozakra flow. Logs each failure with a direct link to the failed run in the Errors tab and emails the teacher.",
+    body: "Shared error workflow attached to every AI Study Coach flow. Logs each failure with a direct link to the failed run in the Errors tab and emails the teacher.",
   },
   {
     name: "Teacher side",
@@ -104,7 +104,7 @@ export default function MozakraPage() {
             <ChevronRight className="h-3.5 w-3.5" />
           </li>
           <li aria-current="page" className="text-text">
-            Mozakra · AI Study Coach
+            AI Study Coach
           </li>
         </ol>
       </nav>
@@ -113,7 +113,7 @@ export default function MozakraPage() {
       <header className="mt-6 grid grid-cols-12 gap-6">
         <div className="col-span-12 lg:col-span-9">
           <h1 className="text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
-            Mozakra · AI Study Coach
+            AI Study Coach
           </h1>
           <p className="mt-3 text-lg leading-relaxed text-muted">
             Paste a lecture or upload a PDF: Gemini writes the quiz, code

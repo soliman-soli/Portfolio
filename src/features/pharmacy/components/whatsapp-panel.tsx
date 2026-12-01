@@ -102,12 +102,12 @@ export function WhatsAppPanel({
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#25d366]/20 font-heading text-sm font-semibold text-[#5fd38d] ring-1 ring-[#25d366]/40"
           aria-hidden
         >
-          D
+          P
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <h3 className="truncate font-sans text-sm font-semibold text-[#e9edef]">
-              Dawaa Pharmacy
+              Pharmacy Order Automation
             </h3>
             <span
               className="inline-block h-2 w-2 rounded-full bg-[#25d366]"
@@ -170,7 +170,7 @@ export function WhatsAppPanel({
                     )}
                   >
                     <span className="sr-only">
-                      {isCustomer ? "Customer: " : "Dawaa Bot: "}
+                      {isCustomer ? "Customer: " : "Pharmacy Bot: "}
                     </span>
                     {previewSrc && (
                       <div className="mb-2 overflow-hidden rounded-lg border border-white/10 bg-[#14181a]">
@@ -212,7 +212,7 @@ export function WhatsAppPanel({
             })}
 
             {sending && (
-              <li aria-label="Dawaa bot is typing" className="flex items-start">
+              <li aria-label="Pharmacy bot is typing" className="flex items-start">
                 <div className="inline-flex items-center gap-1 rounded-xl rounded-bl-xs border border-[#223138] bg-[#1b272c] px-3.5 py-2.5">
                   {[0, 1, 2].map((i) => (
                     <span

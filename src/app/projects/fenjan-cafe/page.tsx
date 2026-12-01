@@ -9,7 +9,7 @@ import { buildProjectMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildProjectMetadata({
   slug: "fenjan-cafe",
-  title: "Fenjan Café · Order by DM",
+  title: "Café Ordering Bot · Order by DM",
   description:
     "Coffee-shop DM ordering automation built with n8n, Gemini, Meta Graph API, Google Sheets, and Telegram.",
 });
@@ -56,22 +56,22 @@ const HOW_STEPS = [
 
 const WORKFLOW_DOWNLOADS = [
   {
-    label: "Fenjan 0 · Setup Sheet",
+    label: "Workflow 0 · Setup Sheet",
     file: "fenjan-0-setup.json",
     note: "Creates the spreadsheet tabs and seeds the 14-item menu once.",
   },
   {
-    label: "Fenjan 1 · Order Bot",
+    label: "Workflow 1 · Order Bot",
     file: "fenjan-1-order-bot.json",
     note: "Handles Messenger, Instagram, and portal chat orders via Gemini + Rules.",
   },
   {
-    label: "Fenjan 2 · Kitchen & Status",
+    label: "Workflow 2 · Kitchen & Status",
     file: "fenjan-2-kitchen-status.json",
     note: "Updates order status from the kitchen form and notifies the customer.",
   },
   {
-    label: "Fenjan 3 · Daily Specials",
+    label: "Workflow 3 · Daily Specials",
     file: "fenjan-3-daily-specials.json",
     note: "Posts the daily café special and serves GET /webhook/fenjan-specials.",
   },
@@ -96,7 +96,7 @@ const SAFEGUARDS = [
 const SETUP_STEPS = [
   "Import the four workflow JSON files into n8n.",
   "Connect your Meta, Google Sheets, Telegram, and Gemini credentials.",
-  "Run Fenjan 0 once to initialize the spreadsheet structure and menu.",
+  "Run Workflow 0 once to initialize the spreadsheet structure and menu.",
   "Fill the Config nodes with your Sheet ID and webhook values.",
   "Activate workflows 1, 2, and 3, then set the three FENJAN_*_URL vars.",
 ];
@@ -116,7 +116,7 @@ export default function FenjanCafePage() {
             <ChevronRight className="h-3.5 w-3.5" />
           </li>
           <li aria-current="page" className="text-text">
-            Fenjan Café · Order by DM
+            Café Ordering Bot · Order by DM
           </li>
         </ol>
       </nav>
@@ -135,7 +135,7 @@ export default function FenjanCafePage() {
             اطلب قهوتك في رسالة
           </p>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-            Fenjan Café takes coffee orders across Messenger, Instagram, and web chat.
+            Café Ordering Bot takes coffee orders across Messenger, Instagram, and web chat.
             Gemini extracts what the customer asked for in Arabic, English, or Franco, while
             Google Sheets and deterministic workflow rules control pricing, stock, hours,
             and kitchen notifications.

@@ -346,7 +346,7 @@ export const portfolioData = {
     },
     {
       slug: "pharmacy-system",
-      title: "Dawaa Pharmacy",
+      title: "Pharmacy Order Automation",
       description:
         "WhatsApp pharmacy ordering: AI reads requests and prescriptions, auto-reserves safe orders, and routes the rest to a pharmacist on Telegram.",
       tags: [
@@ -363,7 +363,7 @@ export const portfolioData = {
     },
     {
       slug: "fenjan-cafe",
-      title: "Fenjan Café · Order by DM",
+      title: "Café Ordering Bot · Order by DM",
       description:
         "Coffee-shop DM ordering bot: Gemini reads Arabic, English, or Franco requests while Google Sheets enforces menu, prices, hours, and kitchen status.",
       tags: [
@@ -380,7 +380,7 @@ export const portfolioData = {
     },
     {
       slug: "mozakra",
-      title: "Mozakra · AI Study Coach",
+      title: "AI Study Coach",
       description:
         "Paste a lecture or upload a PDF: Gemini writes the quiz, code validates every question, and spaced repetition decides when each one comes back.",
       tags: [

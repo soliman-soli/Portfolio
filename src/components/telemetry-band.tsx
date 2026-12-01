@@ -36,12 +36,12 @@ const TELEMETRY_STATS: readonly TelemetryStat[] = [
     value: 4,
     title: "Production-style demos",
     description:
-      "HR, Pharmacy, Café, and Mozakra all run on live workflows you can try. Channel UIs are simulated where noted.",
+      "HR, Pharmacy, Café, and AI Study Coach all run on live workflows you can try. Channel UIs are simulated where noted.",
     chips: [
       { label: "HR", href: "/projects/hr-system" },
       { label: "Pharmacy", href: "/projects/pharmacy-system" },
       { label: "Café", href: "/projects/fenjan-cafe" },
-      { label: "Mozakra", href: "/projects/mozakra" },
+      { label: "AI Study Coach", href: "/projects/mozakra" },
     ],
   },
   {

@@ -38,7 +38,7 @@ export async function createSampleRxFile(): Promise<{
 
     ctx.fillStyle = "#1f6f5c";
     ctx.font = "bold 20px sans-serif";
-    ctx.fillText("DAWAA DEMO CLINIC", 28, 48);
+    ctx.fillText("DEMO MEDICAL CLINIC", 28, 48);
 
     ctx.fillStyle = "#6f6a61";
     ctx.font = "12px monospace";

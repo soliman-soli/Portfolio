@@ -10,7 +10,7 @@ import { buildProjectMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildProjectMetadata({
   slug: "pharmacy-system",
-  title: "Dawaa Pharmacy",
+  title: "Pharmacy Order Automation",
   description:
     "WhatsApp pharmacy ordering simulator: AI parses requests and prescriptions, auto-reserves safe orders, and routes prescriptions to a pharmacist on Telegram.",
 });
@@ -40,7 +40,7 @@ export default function PharmacySystemPage() {
             <ChevronRight className="h-3.5 w-3.5" />
           </li>
           <li aria-current="page" className="text-text">
-            Dawaa Pharmacy
+            Pharmacy Order Automation
           </li>
         </ol>
       </nav>
@@ -48,7 +48,9 @@ export default function PharmacySystemPage() {
       {/* Title */}
       <header className="mt-6 grid grid-cols-12 gap-6">
         <div className="col-span-12 lg:col-span-9">
-          <h1 className="text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">Dawaa Pharmacy</h1>
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+            Pharmacy Order Automation
+          </h1>
           <p className="mt-3 text-lg text-muted">
             WhatsApp pharmacy ordering: AI reads requests and prescriptions, auto-reserves safe
             orders, and routes the rest to a pharmacist on Telegram.

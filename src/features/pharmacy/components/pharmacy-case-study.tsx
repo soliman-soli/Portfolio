@@ -43,7 +43,7 @@ export function PharmacyCaseStudy() {
             holds that never expire.
           </p>
           <p>
-            I built Dawaa Pharmacy to automate safe over-the-counter reservations while keeping a
+            I built Pharmacy Order Automation to automate safe over-the-counter reservations while keeping a
             licensed pharmacist strictly in control of every prescription medicine and stock exception.
           </p>
         </CaseSection>

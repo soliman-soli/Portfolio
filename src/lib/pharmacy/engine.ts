@@ -541,9 +541,9 @@ export function processPharmacyMessage(input: {
       steps.push(step("Route Request", "greeting · no medicines requested", "ok", 20));
 
       const replyEn =
-        "Welcome to Dawaa Pharmacy! Send medicine names (e.g. Panadol 500 x2, Brufen 400) or upload a prescription photo.";
+        "Welcome to Pharmacy Order Automation! Send medicine names (e.g. Panadol 500 x2, Brufen 400) or upload a prescription photo.";
       const replyAr =
-        "أهلاً بك في صيدلية دواء! ابعت أسماء الأدوية المطلوبة أو صورة الروشتة وسنقوم بالرد فوراً.";
+        "أهلاً بك في الصيدلية! ابعت أسماء الأدوية المطلوبة أو صورة الروشتة وسنقوم بالرد فوراً.";
       const combined = `${replyEn}\n${replyAr}`;
 
       store.messages.push({
@@ -730,8 +730,8 @@ export function processPharmacyMessage(input: {
       step(
         "Post Telegram Card",
         hasOutOfStock
-          ? `Dawaa Pharmacists -> ${requestId} (out-of-stock + alternative flagged)`
-          : `Dawaa Pharmacists -> ${requestId} (Approve / Reject ready)`,
+          ? `Pharmacy Staff -> ${requestId} (out-of-stock + alternative flagged)`
+          : `Pharmacy Staff -> ${requestId} (Approve / Reject ready)`,
         hasOutOfStock ? "warn" : "ok",
         65
       )

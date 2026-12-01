@@ -68,7 +68,7 @@ export function SheetViewer({
 
   return (
     <section
-      aria-label="Dawaa Google Sheet read-only viewer"
+      aria-label="Pharmacy Google Sheet read-only viewer"
       className="overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface"
     >
       {/* Top Toolbar */}
@@ -76,7 +76,7 @@ export function SheetViewer({
         <div className="flex items-center gap-2.5">
           <FileSpreadsheet className="h-4 w-4 text-accent" aria-hidden />
           <h3 className="font-sans text-sm font-semibold text-text">
-            Dawaa - Google Sheet
+            Pharmacy Orders - Google Sheet
           </h3>
           <Badge tone="neutral" className="text-[11px]">
             Read-only

@@ -35,7 +35,7 @@ export function TelegramPanel({
 }: TelegramPanelProps) {
   return (
     <section
-      aria-label="Telegram Dawaa Pharmacists group"
+      aria-label="Telegram Pharmacy Staff group"
       className="flex h-[560px] flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-[#0e1621] text-[#f5f5f5]"
     >
       {/* Telegram Group Header */}
@@ -44,14 +44,14 @@ export function TelegramPanel({
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2b5278] font-heading text-sm font-semibold text-[#7eb8e8]"
           aria-hidden
         >
-          DP
+          PS
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="truncate font-sans text-sm font-semibold text-[#f5f5f5]">
-            Dawaa Pharmacists
+            Pharmacy Staff
           </h3>
           <p className="truncate text-[11px] text-[#7f91a4]">
-            Dawaa Bot · prescription & stock approvals
+            Pharmacy Bot · prescription & stock approvals
           </p>
         </div>
       </div>
@@ -89,11 +89,11 @@ export function TelegramPanel({
 
               return (
                 <div key={card.id} className="space-y-2">
-                  {/* Dawaa Bot Card */}
+                  {/* Pharmacy Bot Card */}
                   <article className="rounded-xl border border-[#243447] bg-[#182533] p-3.5 shadow-sm">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-[#6ab2f2]">
-                        Dawaa Bot
+                        Pharmacy Bot
                       </span>
                       <span className="font-mono text-[11px] text-[#90a4b8]">
                         {card.request_id} · {formatCardTime(card.created_at)}

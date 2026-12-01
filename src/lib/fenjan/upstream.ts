@@ -59,7 +59,7 @@ export async function fenjanUpstreamFetch<T>(params: {
       ok: false,
       notConnected: true,
       status: 503,
-      error: "Fenjan Café is not connected yet.",
+      error: "Café Ordering Bot is not connected yet.",
     };
   }
 
@@ -72,7 +72,7 @@ export async function fenjanUpstreamFetch<T>(params: {
       ok: false,
       notConnected: true,
       status: 503,
-      error: "Fenjan Café webhook URL is invalid.",
+      error: "Café Ordering Bot webhook URL is invalid.",
     };
   }
 

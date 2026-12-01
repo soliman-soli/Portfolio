@@ -27,10 +27,10 @@ const PROJECT_SCREENSHOTS: Partial<Record<ProjectMotif, ScreenshotConfig>> = {};
 const PREVIEW_ALT: Record<ProjectMotif, string> = {
   hr: "HR Demo recruiter dashboard preview showing screened candidates and match scores in a browser frame",
   pharmacy:
-    "Dawaa Pharmacy WhatsApp chat preview showing a bilingual prescription request and AI safety reply in a phone frame",
-  cafe: "Fenjan Café DM ordering preview showing a customer drink order and instant price confirmation in a phone frame",
+    "Pharmacy Order Automation WhatsApp chat preview showing a bilingual prescription request and AI safety reply in a phone frame",
+  cafe: "Café Ordering Bot DM ordering preview showing a customer drink order and instant price confirmation in a phone frame",
   study:
-    "Mozakra AI study quiz preview showing a multiple-choice question and Leitner spaced-repetition interval in a browser frame",
+    "AI Study Coach quiz preview showing a multiple-choice question and Leitner spaced-repetition interval in a browser frame",
   dashboard: "Workflow analytics dashboard preview in a browser frame",
   island: "Interactive system topology preview in a browser frame",
   video: "Workflow pipeline execution preview in a browser frame",
@@ -204,7 +204,7 @@ function PharmacyPreview({ shot }: { shot?: ScreenshotConfig }) {
   if (shot) {
     return (
       <PhoneFrame
-        title="Dawaa Pharmacy"
+        title="Pharmacy Order Automation"
         subtitle="WhatsApp"
         accentDotColor="#25D366"
       >
@@ -215,7 +215,7 @@ function PharmacyPreview({ shot }: { shot?: ScreenshotConfig }) {
 
   return (
     <PhoneFrame
-      title="Dawaa Pharmacy"
+      title="Pharmacy Order Automation"
       subtitle="WhatsApp"
       accentDotColor="#25D366"
     >
@@ -246,7 +246,7 @@ function CafePreview({ shot }: { shot?: ScreenshotConfig }) {
   if (shot) {
     return (
       <PhoneFrame
-        title="Fenjan Café"
+        title="Café Ordering Bot"
         subtitle="DM Bot"
         accentDotColor="#00B2FF"
       >
@@ -257,7 +257,7 @@ function CafePreview({ shot }: { shot?: ScreenshotConfig }) {
 
   return (
     <PhoneFrame
-      title="Fenjan Café"
+      title="Café Ordering Bot"
       subtitle="DM Bot"
       accentDotColor="#00B2FF"
     >

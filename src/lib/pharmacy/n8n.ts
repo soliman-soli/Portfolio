@@ -115,7 +115,7 @@ export function buildTelegramCallbackPayload(params: {
         message_id: 1001,
         chat: {
           id: -100999888777,
-          title: "Dawaa Pharmacists",
+          title: "Pharmacy Staff",
           type: "supergroup",
         },
       },

@@ -539,7 +539,7 @@ export function FenjanDemo() {
       <div className="lg:hidden">
         <div
           role="tablist"
-          aria-label="Fenjan demo views"
+          aria-label="Café Ordering Bot demo views"
           className="grid grid-cols-3 gap-1 rounded-[var(--radius-btn)] border border-border bg-surface-2 p-1"
         >
           {(
@@ -609,7 +609,7 @@ export function FenjanDemo() {
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Left: Chat */}
         <section
-          aria-label="Fenjan Café live chat"
+          aria-label="Café Ordering Bot live chat"
           className={cn(
             "flex h-[540px] flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface lg:col-span-7",
             mobileTab !== "chat" && "hidden lg:flex"
@@ -618,7 +618,7 @@ export function FenjanDemo() {
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <div>
               <h3 className="font-sans text-sm font-semibold text-text">
-                Fenjan Café · Web Chat
+                Café Ordering Bot · Web Chat
               </h3>
               <p className="text-xs text-muted">
                 Live session · Arabic, English, or Franco
@@ -641,7 +641,7 @@ export function FenjanDemo() {
             {messages.length === 0 && !chatError ? (
               <EmptyState
                 icon={<MessageSquare className="h-6 w-6" />}
-                title="Message Fenjan Café"
+                title="Message Café Ordering Bot"
                 body="Send a message below or pick a quick-reply chip. Replies, cart totals, and order IDs come straight from n8n."
               />
             ) : (
@@ -684,7 +684,7 @@ export function FenjanDemo() {
                         )}
                       >
                         <span className="sr-only">
-                          {isUser ? "You: " : "Fenjan Café: "}
+                          {isUser ? "You: " : "Café Ordering Bot: "}
                         </span>
                         {m.text}
                       </div>
@@ -699,7 +699,7 @@ export function FenjanDemo() {
                 })}
 
                 {sending && (
-                  <li aria-label="Fenjan Café is typing">
+                  <li aria-label="Café Ordering Bot is typing">
                     <div className="inline-flex items-center gap-1 rounded-2xl rounded-bl-md border border-border bg-surface-2 px-4 py-3">
                       {[0, 1, 2].map((i) => (
                         <span
@@ -756,7 +756,7 @@ export function FenjanDemo() {
 
             <form onSubmit={handleFormSubmit} className="flex items-center gap-2">
               <label htmlFor="fenjan-chat-input" className="sr-only">
-                Type a message to Fenjan Café
+                Type a message to Café Ordering Bot
               </label>
               <input
                 id="fenjan-chat-input"
@@ -786,9 +786,9 @@ export function FenjanDemo() {
           </div>
         </section>
 
-        {/* Right: Fenjan Kitchen · Telegram (read-only staff alert feed) */}
+        {/* Right: Café Kitchen · Telegram (read-only staff alert feed) */}
         <section
-          aria-label="Fenjan Kitchen Telegram alerts"
+          aria-label="Café Kitchen Telegram alerts"
           className={cn(
             "flex h-[540px] flex-col overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface lg:col-span-5",
             mobileTab !== "kitchen" && "hidden lg:flex"
@@ -797,7 +797,7 @@ export function FenjanDemo() {
           <div className="border-b border-border px-4 py-3">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-sans text-sm font-semibold text-text">
-                Fenjan Kitchen · Telegram
+                Café Kitchen · Telegram
               </h3>
               <Badge tone="neutral">staff</Badge>
             </div>
@@ -826,7 +826,7 @@ export function FenjanDemo() {
                     <div className="rounded-2xl rounded-bl-md border border-border bg-surface-2/70 px-4 py-3">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold text-accent">
-                          Fenjan Bot
+                          Café Bot
                         </span>
                         <time
                           dateTime={alert.timestamp}
