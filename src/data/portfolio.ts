@@ -98,7 +98,7 @@ export const portfolioData = {
     sub: "Backend & AI Automation Engineer building LLM pipelines, REST APIs, and deterministic workflow rules — every project below runs live against real n8n automations.",
     photoSrc: "/me.jpg", // [TODO: add portrait photo at /public/me.jpg]
     photoAlt: "Soliman Ahmed — Backend & AI Automation Engineer",
-    cvHref: "/resume.pdf", // [TODO: add CV PDF at /public/resume.pdf]
+    cvHref: "/resume.pdf",
     cvLabel: "Download CV",
   },
 
@@ -331,7 +331,7 @@ export const portfolioData = {
     email: "soliman.solim22@gmail.com",
     github: "https://github.com/soliman-soli",
     linkedin: "https://www.linkedin.com/in/soliman-ahmed-software",
-    resumeUrl: "/resume.pdf", // [TODO: add CV PDF at /public/resume.pdf]
+    resumeUrl: "/resume.pdf",
   },
 
   projects: [

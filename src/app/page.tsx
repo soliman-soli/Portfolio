@@ -120,7 +120,7 @@ export default function HomePage() {
                   </Link>
                   <a
                     href={hero.cvHref}
-                    download
+                    download="Soliman-Ahmed-CV.pdf"
                     className={cn(
                       buttonVariants({ variant: "outline", size: "lg" }),
                       "bg-surface/75 px-5 backdrop-blur-sm"
@@ -345,7 +345,7 @@ export default function HomePage() {
                   label="Resume"
                   value="Download CV (PDF)"
                   href={contact.resumeUrl}
-                  external
+                  download="Soliman-Ahmed-CV.pdf"
                 />
               ) : null}
             </AnimatedContent>
@@ -362,18 +362,21 @@ function ContactRow({
   value,
   href,
   external,
+  download,
 }: {
   icon: React.ReactNode;
   label: string;
   value: string;
   href: string;
   external?: boolean;
+  download?: string;
 }) {
   return (
     <div>
       <a
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(download ? { download } : {})}
         className="group flex items-center gap-4 py-4 transition-colors duration-200 hover:text-accent"
       >
         <span
